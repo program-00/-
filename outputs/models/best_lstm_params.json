@@ -1,0 +1,9 @@
+{
+    "num_layers": 2,
+    "layer_units": 256,
+    "dropout_rate": 0.4,
+    "learning_rate": 0.006852615233677144,
+    "optimizer": "adam",
+    "use_gru": false,
+    "batch_size": 16
+}

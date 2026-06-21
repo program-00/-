@@ -1,0 +1,2226 @@
+2026-06-15 11:47:27,784 - __main__ - INFO - ============================================================
+2026-06-15 11:47:27,784 - __main__ - INFO - 股票收盘价预测系统 - SARIMA + LSTM混合模型
+2026-06-15 11:47:27,786 - __main__ - INFO - ============================================================
+2026-06-15 11:47:27,786 - __main__ - INFO - 预测天数: 30
+2026-06-15 11:47:27,786 - __main__ - INFO - 阶段1: 数据加载
+2026-06-15 11:47:27,790 - __main__ - INFO - 本地数据不存在，从网络获取
+2026-06-15 11:47:27,791 - src.data_loader - INFO - 发现本地数据文件: 天承科技近3年收盘价.csv
+2026-06-15 11:47:27,803 - src.data_loader - INFO - 从本地加载数据完成, 共 709 条记录
+2026-06-15 11:47:27,822 - src.data_loader - INFO - 原始数据已保存到: data/raw/天承科技_raw.csv
+2026-06-15 11:47:27,822 - __main__ - INFO - 阶段2: 数据质量检查
+2026-06-15 11:47:27,822 - src.preprocess - INFO - 开始数据质量检查
+2026-06-15 11:47:27,830 - src.preprocess - INFO - 数据质量检查完成: 缺失值={'date': 0, 'close': 0}, 异常值=29, 重复值=0
+2026-06-15 11:47:27,830 - __main__ - INFO - 阶段3: 数据预处理
+2026-06-15 11:47:27,830 - src.preprocess - INFO - 开始数据预处理
+2026-06-15 11:47:27,830 - src.preprocess - INFO - 去除重复值
+2026-06-15 11:47:27,831 - src.preprocess - INFO - 去除重复值完成, 移除 0 条重复记录
+2026-06-15 11:47:27,831 - src.preprocess - INFO - 处理缺失值, 方法: interpolate
+2026-06-15 11:48:04,767 - __main__ - INFO - ============================================================
+2026-06-15 11:48:04,768 - __main__ - INFO - 股票收盘价预测系统 - SARIMA + LSTM混合模型
+2026-06-15 11:48:04,768 - __main__ - INFO - ============================================================
+2026-06-15 11:48:04,768 - __main__ - INFO - 预测天数: 30
+2026-06-15 11:48:04,769 - __main__ - INFO - 阶段1: 数据加载
+2026-06-15 11:48:04,777 - src.data_loader - INFO - 从 data/raw/天承科技_raw.csv 加载数据, 共 709 条记录
+2026-06-15 11:48:04,777 - __main__ - INFO - 成功加载本地数据
+2026-06-15 11:48:04,777 - __main__ - INFO - 阶段2: 数据质量检查
+2026-06-15 11:48:04,777 - src.preprocess - INFO - 开始数据质量检查
+2026-06-15 11:48:04,786 - src.preprocess - INFO - 数据质量检查完成: 缺失值={'date': 0, 'close': 0}, 异常值=29, 重复值=0
+2026-06-15 11:48:04,786 - __main__ - INFO - 阶段3: 数据预处理
+2026-06-15 11:48:04,786 - src.preprocess - INFO - 开始数据预处理
+2026-06-15 11:48:04,786 - src.preprocess - INFO - 去除重复值
+2026-06-15 11:48:04,786 - src.preprocess - INFO - 去除重复值完成, 移除 0 条重复记录
+2026-06-15 11:48:04,786 - src.preprocess - INFO - 处理缺失值, 方法: interpolate
+2026-06-15 11:48:04,789 - src.preprocess - INFO - 缺失值处理完成, 剩余记录数: 709
+2026-06-15 11:48:04,789 - src.preprocess - INFO - 处理异常值, 方法: cap
+2026-06-15 11:48:04,791 - src.preprocess - INFO - 异常值处理完成
+2026-06-15 11:48:04,791 - src.preprocess - INFO - 计算滚动统计量, 窗口大小: 30
+2026-06-15 11:48:04,795 - src.preprocess - INFO - 滚动统计量计算完成
+2026-06-15 11:48:04,795 - src.preprocess - INFO - 数据预处理完成
+2026-06-15 11:48:04,804 - src.data_loader - INFO - 处理后数据已保存到: data/processed/processed_data.csv
+2026-06-15 11:48:04,804 - __main__ - INFO - 阶段4: 统计分析
+2026-06-15 11:48:04,804 - src.statistics_analysis - INFO - 开始统计分析
+2026-06-15 11:48:04,805 - src.statistics_analysis - INFO - 执行ADF平稳性检验
+2026-06-15 11:48:04,844 - src.statistics_analysis - INFO - ADF检验结果: Test Statistic=-1.5378, p-value=0.5148, 是否平稳=False
+2026-06-15 11:48:04,844 - src.statistics_analysis - INFO - 计算ACF, 滞后阶数: 40
+2026-06-15 11:48:04,845 - src.statistics_analysis - INFO - 计算PACF, 滞后阶数: 40
+2026-06-15 11:48:04,983 - src.statistics_analysis - INFO - 推荐AR阶数范围: p ∈ [1, 2]
+2026-06-15 11:48:04,983 - src.statistics_analysis - INFO - 推荐MA阶数范围: q ∈ [1, 5]
+2026-06-15 11:48:04,983 - src.statistics_analysis - INFO - 自动确定差分阶数d
+2026-06-15 11:48:04,983 - src.statistics_analysis - INFO - 执行ADF平稳性检验
+2026-06-15 11:48:05,001 - src.statistics_analysis - INFO - ADF检验结果: Test Statistic=-1.5378, p-value=0.5148, 是否平稳=False
+2026-06-15 11:48:05,001 - src.statistics_analysis - INFO - 进行1阶差分
+2026-06-15 11:48:05,002 - src.statistics_analysis - INFO - 1阶差分完成
+2026-06-15 11:48:05,003 - src.statistics_analysis - INFO - 执行ADF平稳性检验
+2026-06-15 11:48:05,026 - src.statistics_analysis - INFO - ADF检验结果: Test Statistic=-25.6730, p-value=0.0000, 是否平稳=True
+2026-06-15 11:48:05,026 - src.statistics_analysis - INFO - 1阶差分后序列平稳, d=1
+2026-06-15 11:48:05,026 - src.statistics_analysis - INFO - 进行1阶差分
+2026-06-15 11:48:05,026 - src.statistics_analysis - INFO - 1阶差分完成
+2026-06-15 11:48:05,026 - src.statistics_analysis - INFO - 进行2阶差分
+2026-06-15 11:48:05,026 - src.statistics_analysis - INFO - 2阶差分完成
+2026-06-15 11:48:05,026 - src.statistics_analysis - INFO - 执行ADF平稳性检验
+2026-06-15 11:48:05,048 - src.statistics_analysis - INFO - ADF检验结果: Test Statistic=-25.6730, p-value=0.0000, 是否平稳=True
+2026-06-15 11:48:05,048 - src.statistics_analysis - INFO - 执行ADF平稳性检验
+2026-06-15 11:48:05,069 - src.statistics_analysis - INFO - ADF检验结果: Test Statistic=-10.4671, p-value=0.0000, 是否平稳=True
+2026-06-15 11:48:05,069 - src.statistics_analysis - INFO - 统计分析完成
+2026-06-15 11:48:05,069 - __main__ - INFO - 阶段5: 可视化数据分析
+2026-06-15 11:48:08,318 - __main__ - INFO - 阶段6: 训练SARIMA模型
+2026-06-15 11:48:08,318 - src.sarima_model - INFO - 开始训练SARIMA模型
+2026-06-15 11:48:08,318 - src.sarima_model - INFO - 开始SARIMA参数网格搜索
+2026-06-15 11:48:08,318 - src.sarima_model - INFO - 总迭代次数: 72
+2026-06-15 11:48:08,342 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 0), seasonal_order=(0, 0, 0, 7), AIC=8181.65
+2026-06-15 11:48:08,441 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 0), seasonal_order=(0, 0, 1, 7), AIC=7255.84
+2026-06-15 11:48:08,476 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 0), seasonal_order=(1, 0, 0, 7), AIC=5154.49
+2026-06-15 11:48:08,541 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 0), seasonal_order=(1, 0, 1, 7), AIC=5143.87
+2026-06-15 11:48:08,997 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 1), seasonal_order=(1, 0, 0, 7), AIC=4641.89
+2026-06-15 11:48:09,337 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 1), seasonal_order=(1, 0, 1, 7), AIC=4627.65
+2026-06-15 11:48:09,965 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 2), seasonal_order=(1, 0, 0, 7), AIC=4436.39
+2026-06-15 11:48:10,384 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 2), seasonal_order=(1, 0, 1, 7), AIC=4388.33
+2026-06-15 11:48:10,394 - src.sarima_model - INFO - 找到更优参数: order=(0, 1, 0), seasonal_order=(0, 0, 0, 7), AIC=3839.10
+2026-06-15 11:48:10,417 - src.sarima_model - INFO - 找到更优参数: order=(0, 1, 0), seasonal_order=(0, 0, 1, 7), AIC=3797.14
+2026-06-15 11:48:10,539 - src.sarima_model - INFO - 找到更优参数: order=(0, 1, 1), seasonal_order=(0, 0, 1, 7), AIC=3791.40
+2026-06-15 11:48:10,710 - src.sarima_model - INFO - 找到更优参数: order=(0, 1, 2), seasonal_order=(0, 0, 1, 7), AIC=3787.11
+2026-06-15 11:48:17,059 - src.sarima_model - INFO - 网格搜索完成, 最优参数: order=(0, 1, 2), seasonal_order=(0, 0, 1, 7), AIC=3787.11
+2026-06-15 11:48:17,059 - src.sarima_model - INFO - 使用参数训练模型: order=(0, 1, 2), seasonal_order=(0, 0, 1, 7)
+2026-06-15 11:48:17,114 - src.sarima_model - INFO - SARIMA模型训练完成, AIC=3787.11, BIC=3805.31
+2026-06-15 11:48:17,114 - __main__ - INFO - 阶段7: SARIMA诊断
+2026-06-15 11:48:18,060 - __main__ - INFO - 阶段8: 训练LSTM模型学习残差
+2026-06-15 11:48:18,060 - src.hybrid_model - INFO - 训练混合模型
+2026-06-15 11:48:18,060 - src.sarima_model - INFO - 开始训练SARIMA模型
+2026-06-15 11:48:18,060 - src.sarima_model - INFO - 开始SARIMA参数网格搜索
+2026-06-15 11:48:18,060 - src.sarima_model - INFO - 总迭代次数: 72
+2026-06-15 11:48:18,066 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 0), seasonal_order=(0, 0, 0, 7), AIC=8181.65
+2026-06-15 11:48:18,169 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 0), seasonal_order=(0, 0, 1, 7), AIC=7255.84
+2026-06-15 11:48:18,204 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 0), seasonal_order=(1, 0, 0, 7), AIC=5154.49
+2026-06-15 11:48:18,268 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 0), seasonal_order=(1, 0, 1, 7), AIC=5143.87
+2026-06-15 11:48:18,760 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 1), seasonal_order=(1, 0, 0, 7), AIC=4641.89
+2026-06-15 11:48:19,159 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 1), seasonal_order=(1, 0, 1, 7), AIC=4627.65
+2026-06-15 11:48:19,821 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 2), seasonal_order=(1, 0, 0, 7), AIC=4436.39
+2026-06-15 11:48:20,307 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 2), seasonal_order=(1, 0, 1, 7), AIC=4388.33
+2026-06-15 11:48:20,316 - src.sarima_model - INFO - 找到更优参数: order=(0, 1, 0), seasonal_order=(0, 0, 0, 7), AIC=3839.10
+2026-06-15 11:48:20,339 - src.sarima_model - INFO - 找到更优参数: order=(0, 1, 0), seasonal_order=(0, 0, 1, 7), AIC=3797.14
+2026-06-15 11:48:20,463 - src.sarima_model - INFO - 找到更优参数: order=(0, 1, 1), seasonal_order=(0, 0, 1, 7), AIC=3791.40
+2026-06-15 11:48:20,641 - src.sarima_model - INFO - 找到更优参数: order=(0, 1, 2), seasonal_order=(0, 0, 1, 7), AIC=3787.11
+2026-06-15 11:48:26,858 - src.sarima_model - INFO - 网格搜索完成, 最优参数: order=(0, 1, 2), seasonal_order=(0, 0, 1, 7), AIC=3787.11
+2026-06-15 11:48:26,858 - src.sarima_model - INFO - 使用参数训练模型: order=(0, 1, 2), seasonal_order=(0, 0, 1, 7)
+2026-06-15 11:48:26,907 - src.sarima_model - INFO - SARIMA模型训练完成, AIC=3787.11, BIC=3805.31
+2026-06-15 11:48:26,907 - src.sarima_model - INFO - 生成预测: start=0, end=708
+2026-06-15 11:48:26,907 - src.residual_extractor - INFO - 提取残差序列
+2026-06-15 11:48:26,907 - src.residual_extractor - INFO - 残差提取完成, 残差均值: 0.1810, 标准差: 4.8923
+2026-06-15 11:48:26,907 - src.residual_extractor - INFO - 准备LSTM输入数据, 窗口大小: 30
+2026-06-15 11:48:26,908 - src.residual_extractor - INFO - LSTM输入数据准备完成, X形状: (679, 30, 1), y形状: (679,)
+2026-06-15 11:48:26,908 - src.lstm_model - INFO - 构建LSTM模型, 输入形状: (30, 1)
+2026-06-15 11:48:27,254 - src.lstm_model - INFO - LSTM模型构建完成
+2026-06-15 11:48:27,255 - src.lstm_model - INFO - 开始训练LSTM模型
+2026-06-15 11:48:32,120 - src.lstm_model - INFO - LSTM模型训练完成
+2026-06-15 11:48:32,120 - src.residual_extractor - INFO - 分析残差统计特征
+2026-06-15 11:48:32,122 - src.residual_extractor - INFO - 残差分析完成: 均值=0.1810, 标准差=4.8923
+2026-06-15 11:48:32,122 - __main__ - INFO - 阶段9: LSTM训练可视化
+2026-06-15 11:48:32,439 - __main__ - INFO - 阶段10: 样本内预测
+2026-06-15 11:48:32,440 - src.hybrid_model - INFO - 混合模型样本内预测
+2026-06-15 11:48:32,440 - src.sarima_model - INFO - 生成预测: start=0, end=708
+2026-06-15 11:48:32,440 - src.residual_extractor - INFO - 提取残差序列
+2026-06-15 11:48:32,440 - src.residual_extractor - INFO - 残差提取完成, 残差均值: 0.1810, 标准差: 4.8923
+2026-06-15 11:48:32,440 - src.residual_extractor - INFO - 准备LSTM输入数据, 窗口大小: 30
+2026-06-15 11:48:32,441 - src.residual_extractor - INFO - LSTM输入数据准备完成, X形状: (679, 30, 1), y形状: (679,)
+2026-06-15 11:48:32,441 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (679, 30, 1)
+2026-06-15 11:48:32,950 - __main__ - INFO - 阶段11: 模型评估
+2026-06-15 11:49:15,806 - __main__ - INFO - ============================================================
+2026-06-15 11:49:15,806 - __main__ - INFO - 股票收盘价预测系统 - SARIMA + LSTM混合模型
+2026-06-15 11:49:15,806 - __main__ - INFO - ============================================================
+2026-06-15 11:49:15,806 - __main__ - INFO - 预测天数: 30
+2026-06-15 11:49:15,806 - __main__ - INFO - 阶段1: 数据加载
+2026-06-15 11:49:15,815 - src.data_loader - INFO - 从 data/raw/天承科技_raw.csv 加载数据, 共 709 条记录
+2026-06-15 11:49:15,816 - __main__ - INFO - 成功加载本地数据
+2026-06-15 11:49:15,816 - __main__ - INFO - 阶段2: 数据质量检查
+2026-06-15 11:49:15,816 - src.preprocess - INFO - 开始数据质量检查
+2026-06-15 11:49:15,819 - src.preprocess - INFO - 数据质量检查完成: 缺失值={'date': 0, 'close': 0}, 异常值=29, 重复值=0
+2026-06-15 11:49:15,819 - __main__ - INFO - 阶段3: 数据预处理
+2026-06-15 11:49:15,819 - src.preprocess - INFO - 开始数据预处理
+2026-06-15 11:49:15,819 - src.preprocess - INFO - 去除重复值
+2026-06-15 11:49:15,820 - src.preprocess - INFO - 去除重复值完成, 移除 0 条重复记录
+2026-06-15 11:49:15,820 - src.preprocess - INFO - 处理缺失值, 方法: interpolate
+2026-06-15 11:49:15,822 - src.preprocess - INFO - 缺失值处理完成, 剩余记录数: 709
+2026-06-15 11:49:15,822 - src.preprocess - INFO - 处理异常值, 方法: cap
+2026-06-15 11:49:15,823 - src.preprocess - INFO - 异常值处理完成
+2026-06-15 11:49:15,823 - src.preprocess - INFO - 计算滚动统计量, 窗口大小: 30
+2026-06-15 11:49:15,824 - src.preprocess - INFO - 滚动统计量计算完成
+2026-06-15 11:49:15,824 - src.preprocess - INFO - 数据预处理完成
+2026-06-15 11:49:15,831 - src.data_loader - INFO - 处理后数据已保存到: data/processed/processed_data.csv
+2026-06-15 11:49:15,831 - __main__ - INFO - 阶段4: 统计分析
+2026-06-15 11:49:15,831 - src.statistics_analysis - INFO - 开始统计分析
+2026-06-15 11:49:15,831 - src.statistics_analysis - INFO - 执行ADF平稳性检验
+2026-06-15 11:49:15,863 - src.statistics_analysis - INFO - ADF检验结果: Test Statistic=-1.5378, p-value=0.5148, 是否平稳=False
+2026-06-15 11:49:15,863 - src.statistics_analysis - INFO - 计算ACF, 滞后阶数: 40
+2026-06-15 11:49:15,863 - src.statistics_analysis - INFO - 计算PACF, 滞后阶数: 40
+2026-06-15 11:49:16,023 - src.statistics_analysis - INFO - 推荐AR阶数范围: p ∈ [1, 2]
+2026-06-15 11:49:16,023 - src.statistics_analysis - INFO - 推荐MA阶数范围: q ∈ [1, 5]
+2026-06-15 11:49:16,023 - src.statistics_analysis - INFO - 自动确定差分阶数d
+2026-06-15 11:49:16,023 - src.statistics_analysis - INFO - 执行ADF平稳性检验
+2026-06-15 11:49:16,040 - src.statistics_analysis - INFO - ADF检验结果: Test Statistic=-1.5378, p-value=0.5148, 是否平稳=False
+2026-06-15 11:49:16,040 - src.statistics_analysis - INFO - 进行1阶差分
+2026-06-15 11:49:16,041 - src.statistics_analysis - INFO - 1阶差分完成
+2026-06-15 11:49:16,041 - src.statistics_analysis - INFO - 执行ADF平稳性检验
+2026-06-15 11:49:16,056 - src.statistics_analysis - INFO - ADF检验结果: Test Statistic=-25.6730, p-value=0.0000, 是否平稳=True
+2026-06-15 11:49:16,056 - src.statistics_analysis - INFO - 1阶差分后序列平稳, d=1
+2026-06-15 11:49:16,057 - src.statistics_analysis - INFO - 进行1阶差分
+2026-06-15 11:49:16,057 - src.statistics_analysis - INFO - 1阶差分完成
+2026-06-15 11:49:16,057 - src.statistics_analysis - INFO - 进行2阶差分
+2026-06-15 11:49:16,057 - src.statistics_analysis - INFO - 2阶差分完成
+2026-06-15 11:49:16,057 - src.statistics_analysis - INFO - 执行ADF平稳性检验
+2026-06-15 11:49:16,075 - src.statistics_analysis - INFO - ADF检验结果: Test Statistic=-25.6730, p-value=0.0000, 是否平稳=True
+2026-06-15 11:49:16,075 - src.statistics_analysis - INFO - 执行ADF平稳性检验
+2026-06-15 11:49:16,097 - src.statistics_analysis - INFO - ADF检验结果: Test Statistic=-10.4671, p-value=0.0000, 是否平稳=True
+2026-06-15 11:49:16,097 - src.statistics_analysis - INFO - 统计分析完成
+2026-06-15 11:49:16,097 - __main__ - INFO - 阶段5: 可视化数据分析
+2026-06-15 11:49:19,151 - __main__ - INFO - 阶段6: 训练SARIMA模型
+2026-06-15 11:49:19,152 - src.sarima_model - INFO - 开始训练SARIMA模型
+2026-06-15 11:49:19,152 - src.sarima_model - INFO - 开始SARIMA参数网格搜索
+2026-06-15 11:49:19,152 - src.sarima_model - INFO - 总迭代次数: 72
+2026-06-15 11:49:19,163 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 0), seasonal_order=(0, 0, 0, 7), AIC=8181.65
+2026-06-15 11:49:19,255 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 0), seasonal_order=(0, 0, 1, 7), AIC=7255.84
+2026-06-15 11:49:19,288 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 0), seasonal_order=(1, 0, 0, 7), AIC=5154.49
+2026-06-15 11:49:19,349 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 0), seasonal_order=(1, 0, 1, 7), AIC=5143.87
+2026-06-15 11:49:19,768 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 1), seasonal_order=(1, 0, 0, 7), AIC=4641.89
+2026-06-15 11:49:20,081 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 1), seasonal_order=(1, 0, 1, 7), AIC=4627.65
+2026-06-15 11:49:20,629 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 2), seasonal_order=(1, 0, 0, 7), AIC=4436.39
+2026-06-15 11:49:21,029 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 2), seasonal_order=(1, 0, 1, 7), AIC=4388.33
+2026-06-15 11:49:21,039 - src.sarima_model - INFO - 找到更优参数: order=(0, 1, 0), seasonal_order=(0, 0, 0, 7), AIC=3839.10
+2026-06-15 11:49:21,062 - src.sarima_model - INFO - 找到更优参数: order=(0, 1, 0), seasonal_order=(0, 0, 1, 7), AIC=3797.14
+2026-06-15 11:49:21,174 - src.sarima_model - INFO - 找到更优参数: order=(0, 1, 1), seasonal_order=(0, 0, 1, 7), AIC=3791.40
+2026-06-15 11:49:21,333 - src.sarima_model - INFO - 找到更优参数: order=(0, 1, 2), seasonal_order=(0, 0, 1, 7), AIC=3787.11
+2026-06-15 11:49:27,164 - src.sarima_model - INFO - 网格搜索完成, 最优参数: order=(0, 1, 2), seasonal_order=(0, 0, 1, 7), AIC=3787.11
+2026-06-15 11:49:27,165 - src.sarima_model - INFO - 使用参数训练模型: order=(0, 1, 2), seasonal_order=(0, 0, 1, 7)
+2026-06-15 11:49:27,216 - src.sarima_model - INFO - SARIMA模型训练完成, AIC=3787.11, BIC=3805.31
+2026-06-15 11:49:27,216 - __main__ - INFO - 阶段7: SARIMA诊断
+2026-06-15 11:49:28,105 - __main__ - INFO - 阶段8: 训练LSTM模型学习残差
+2026-06-15 11:49:28,105 - src.hybrid_model - INFO - 训练混合模型
+2026-06-15 11:49:28,105 - src.sarima_model - INFO - 开始训练SARIMA模型
+2026-06-15 11:49:28,105 - src.sarima_model - INFO - 开始SARIMA参数网格搜索
+2026-06-15 11:49:28,105 - src.sarima_model - INFO - 总迭代次数: 72
+2026-06-15 11:49:28,113 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 0), seasonal_order=(0, 0, 0, 7), AIC=8181.65
+2026-06-15 11:49:28,219 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 0), seasonal_order=(0, 0, 1, 7), AIC=7255.84
+2026-06-15 11:49:28,248 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 0), seasonal_order=(1, 0, 0, 7), AIC=5154.49
+2026-06-15 11:49:28,306 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 0), seasonal_order=(1, 0, 1, 7), AIC=5143.87
+2026-06-15 11:49:28,739 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 1), seasonal_order=(1, 0, 0, 7), AIC=4641.89
+2026-06-15 11:49:29,043 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 1), seasonal_order=(1, 0, 1, 7), AIC=4627.65
+2026-06-15 11:49:29,574 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 2), seasonal_order=(1, 0, 0, 7), AIC=4436.39
+2026-06-15 11:49:29,959 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 2), seasonal_order=(1, 0, 1, 7), AIC=4388.33
+2026-06-15 11:49:29,968 - src.sarima_model - INFO - 找到更优参数: order=(0, 1, 0), seasonal_order=(0, 0, 0, 7), AIC=3839.10
+2026-06-15 11:49:29,991 - src.sarima_model - INFO - 找到更优参数: order=(0, 1, 0), seasonal_order=(0, 0, 1, 7), AIC=3797.14
+2026-06-15 11:49:30,101 - src.sarima_model - INFO - 找到更优参数: order=(0, 1, 1), seasonal_order=(0, 0, 1, 7), AIC=3791.40
+2026-06-15 11:49:30,264 - src.sarima_model - INFO - 找到更优参数: order=(0, 1, 2), seasonal_order=(0, 0, 1, 7), AIC=3787.11
+2026-06-15 11:49:35,909 - src.sarima_model - INFO - 网格搜索完成, 最优参数: order=(0, 1, 2), seasonal_order=(0, 0, 1, 7), AIC=3787.11
+2026-06-15 11:49:35,909 - src.sarima_model - INFO - 使用参数训练模型: order=(0, 1, 2), seasonal_order=(0, 0, 1, 7)
+2026-06-15 11:49:35,956 - src.sarima_model - INFO - SARIMA模型训练完成, AIC=3787.11, BIC=3805.31
+2026-06-15 11:49:35,956 - src.sarima_model - INFO - 生成预测: start=0, end=708
+2026-06-15 11:49:35,956 - src.residual_extractor - INFO - 提取残差序列
+2026-06-15 11:49:35,957 - src.residual_extractor - INFO - 残差提取完成, 残差均值: 0.1810, 标准差: 4.8923
+2026-06-15 11:49:35,957 - src.residual_extractor - INFO - 准备LSTM输入数据, 窗口大小: 30
+2026-06-15 11:49:35,957 - src.residual_extractor - INFO - LSTM输入数据准备完成, X形状: (679, 30, 1), y形状: (679,)
+2026-06-15 11:49:35,957 - src.lstm_model - INFO - 构建LSTM模型, 输入形状: (30, 1)
+2026-06-15 11:49:36,233 - src.lstm_model - INFO - LSTM模型构建完成
+2026-06-15 11:49:36,233 - src.lstm_model - INFO - 开始训练LSTM模型
+2026-06-15 11:49:41,762 - src.lstm_model - INFO - LSTM模型训练完成
+2026-06-15 11:49:41,762 - src.residual_extractor - INFO - 分析残差统计特征
+2026-06-15 11:49:41,764 - src.residual_extractor - INFO - 残差分析完成: 均值=0.1810, 标准差=4.8923
+2026-06-15 11:49:41,764 - __main__ - INFO - 阶段9: LSTM训练可视化
+2026-06-15 11:49:42,152 - __main__ - INFO - 阶段10: 样本内预测
+2026-06-15 11:49:42,153 - src.hybrid_model - INFO - 混合模型样本内预测
+2026-06-15 11:49:42,153 - src.sarima_model - INFO - 生成预测: start=0, end=708
+2026-06-15 11:49:42,153 - src.residual_extractor - INFO - 提取残差序列
+2026-06-15 11:49:42,154 - src.residual_extractor - INFO - 残差提取完成, 残差均值: 0.1810, 标准差: 4.8923
+2026-06-15 11:49:42,154 - src.residual_extractor - INFO - 准备LSTM输入数据, 窗口大小: 30
+2026-06-15 11:49:42,154 - src.residual_extractor - INFO - LSTM输入数据准备完成, X形状: (679, 30, 1), y形状: (679,)
+2026-06-15 11:49:42,154 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (679, 30, 1)
+2026-06-15 11:49:42,684 - __main__ - INFO - 阶段11: 模型评估
+2026-06-15 11:49:42,699 - __main__ - INFO - 阶段12: 预测结果可视化
+2026-06-15 11:49:43,112 - __main__ - INFO - 阶段13: 未来预测
+2026-06-15 11:49:43,112 - src.hybrid_model - INFO - 混合模型预测, 预测天数: 30
+2026-06-15 11:49:43,112 - src.sarima_model - INFO - 生成未来30天预测(含置信区间)
+2026-06-15 11:49:43,114 - src.residual_extractor - INFO - 准备LSTM输入数据, 窗口大小: 30
+2026-06-15 11:49:43,115 - src.residual_extractor - INFO - LSTM输入数据准备完成, X形状: (679, 30, 1), y形状: (679,)
+2026-06-15 11:49:43,115 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 11:49:43,151 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 11:49:43,187 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 11:49:43,226 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 11:49:43,269 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 11:49:43,304 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 11:49:43,347 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 11:49:43,386 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 11:49:43,432 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 11:49:43,472 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 11:49:43,505 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 11:49:43,540 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 11:49:43,576 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 11:49:43,617 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 11:49:43,651 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 11:49:43,684 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 11:49:43,716 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 11:49:43,754 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 11:49:43,790 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 11:49:43,824 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 11:49:43,856 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 11:49:43,891 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 11:49:43,933 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 11:49:43,966 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 11:49:44,004 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 11:49:44,046 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 11:49:44,078 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 11:49:44,109 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 11:49:44,142 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 11:49:44,173 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 11:49:44,606 - matplotlib.category - INFO - Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+2026-06-15 11:49:44,606 - matplotlib.category - INFO - Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+2026-06-15 11:49:44,608 - matplotlib.category - INFO - Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+2026-06-15 11:49:44,608 - matplotlib.category - INFO - Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+2026-06-15 11:49:44,615 - matplotlib.category - INFO - Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+2026-06-15 11:49:44,616 - matplotlib.category - INFO - Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+2026-06-15 11:49:45,058 - __main__ - INFO - 阶段14: 保存模型
+2026-06-15 11:49:45,058 - src.hybrid_model - INFO - 保存混合模型组件
+2026-06-15 11:49:45,074 - src.sarima_model - INFO - SARIMA模型已保存到: outputs/models/sarima_model.pkl
+2026-06-15 11:49:45,090 - src.lstm_model - INFO - LSTM模型已保存到: outputs/models/lstm_model.h5
+2026-06-15 11:49:45,090 - src.hybrid_model - INFO - 混合模型组件保存完成
+2026-06-15 11:49:45,090 - __main__ - INFO - 阶段15: 保存预测结果
+2026-06-15 11:49:45,095 - __main__ - INFO - 阶段16: 生成实验报告
+2026-06-15 11:52:56,267 - __main__ - INFO - ============================================================
+2026-06-15 11:52:56,269 - __main__ - INFO - 股票收盘价预测系统 - SARIMA + LSTM混合模型
+2026-06-15 11:52:56,269 - __main__ - INFO - ============================================================
+2026-06-15 11:52:56,269 - __main__ - INFO - 预测天数: 30
+2026-06-15 11:52:56,269 - __main__ - INFO - 阶段1: 数据加载
+2026-06-15 11:52:56,274 - src.data_loader - INFO - 从 data/raw/天承科技_raw.csv 加载数据, 共 709 条记录
+2026-06-15 11:52:56,274 - __main__ - INFO - 成功加载本地数据
+2026-06-15 11:52:56,274 - __main__ - INFO - 阶段2: 数据质量检查
+2026-06-15 11:52:56,275 - src.preprocess - INFO - 开始数据质量检查
+2026-06-15 11:52:56,278 - src.preprocess - INFO - 数据质量检查完成: 缺失值={'date': 0, 'close': 0}, 异常值=29, 重复值=0
+2026-06-15 11:52:56,278 - __main__ - INFO - 阶段3: 数据预处理
+2026-06-15 11:52:56,278 - src.preprocess - INFO - 开始数据预处理
+2026-06-15 11:52:56,278 - src.preprocess - INFO - 去除重复值
+2026-06-15 11:52:56,279 - src.preprocess - INFO - 去除重复值完成, 移除 0 条重复记录
+2026-06-15 11:52:56,279 - src.preprocess - INFO - 处理缺失值, 方法: interpolate
+2026-06-15 11:52:56,279 - src.preprocess - INFO - 缺失值处理完成, 剩余记录数: 709
+2026-06-15 11:52:56,279 - src.preprocess - INFO - 处理异常值, 方法: cap
+2026-06-15 11:52:56,281 - src.preprocess - INFO - 异常值处理完成
+2026-06-15 11:52:56,281 - src.preprocess - INFO - 计算滚动统计量, 窗口大小: 30
+2026-06-15 11:52:56,282 - src.preprocess - INFO - 滚动统计量计算完成
+2026-06-15 11:52:56,283 - src.preprocess - INFO - 数据预处理完成
+2026-06-15 11:52:56,290 - src.data_loader - INFO - 处理后数据已保存到: data/processed/processed_data.csv
+2026-06-15 11:52:56,290 - __main__ - INFO - 阶段4: 统计分析
+2026-06-15 11:52:56,290 - src.statistics_analysis - INFO - 开始统计分析
+2026-06-15 11:52:56,293 - src.statistics_analysis - INFO - 执行ADF平稳性检验
+2026-06-15 11:52:56,321 - src.statistics_analysis - INFO - ADF检验结果: Test Statistic=-1.5378, p-value=0.5148, 是否平稳=False
+2026-06-15 11:52:56,321 - src.statistics_analysis - INFO - 计算ACF, 滞后阶数: 40
+2026-06-15 11:52:56,321 - src.statistics_analysis - INFO - 计算PACF, 滞后阶数: 40
+2026-06-15 11:52:56,447 - src.statistics_analysis - INFO - 推荐AR阶数范围: p ∈ [1, 2]
+2026-06-15 11:52:56,447 - src.statistics_analysis - INFO - 推荐MA阶数范围: q ∈ [1, 5]
+2026-06-15 11:52:56,447 - src.statistics_analysis - INFO - 自动确定差分阶数d
+2026-06-15 11:52:56,447 - src.statistics_analysis - INFO - 执行ADF平稳性检验
+2026-06-15 11:52:56,463 - src.statistics_analysis - INFO - ADF检验结果: Test Statistic=-1.5378, p-value=0.5148, 是否平稳=False
+2026-06-15 11:52:56,463 - src.statistics_analysis - INFO - 进行1阶差分
+2026-06-15 11:52:56,463 - src.statistics_analysis - INFO - 1阶差分完成
+2026-06-15 11:52:56,463 - src.statistics_analysis - INFO - 执行ADF平稳性检验
+2026-06-15 11:52:56,481 - src.statistics_analysis - INFO - ADF检验结果: Test Statistic=-25.6730, p-value=0.0000, 是否平稳=True
+2026-06-15 11:52:56,481 - src.statistics_analysis - INFO - 1阶差分后序列平稳, d=1
+2026-06-15 11:52:56,481 - src.statistics_analysis - INFO - 进行1阶差分
+2026-06-15 11:52:56,481 - src.statistics_analysis - INFO - 1阶差分完成
+2026-06-15 11:52:56,481 - src.statistics_analysis - INFO - 进行2阶差分
+2026-06-15 11:52:56,482 - src.statistics_analysis - INFO - 2阶差分完成
+2026-06-15 11:52:56,482 - src.statistics_analysis - INFO - 执行ADF平稳性检验
+2026-06-15 11:52:56,500 - src.statistics_analysis - INFO - ADF检验结果: Test Statistic=-25.6730, p-value=0.0000, 是否平稳=True
+2026-06-15 11:52:56,500 - src.statistics_analysis - INFO - 执行ADF平稳性检验
+2026-06-15 11:52:56,521 - src.statistics_analysis - INFO - ADF检验结果: Test Statistic=-10.4671, p-value=0.0000, 是否平稳=True
+2026-06-15 11:52:56,521 - src.statistics_analysis - INFO - 统计分析完成
+2026-06-15 11:52:56,521 - __main__ - INFO - 阶段5: 可视化数据分析
+2026-06-15 11:52:59,469 - __main__ - INFO - 阶段6: 训练SARIMA模型
+2026-06-15 11:52:59,469 - src.sarima_model - INFO - 开始训练SARIMA模型
+2026-06-15 11:52:59,469 - src.sarima_model - INFO - 开始SARIMA参数网格搜索
+2026-06-15 11:52:59,469 - src.sarima_model - INFO - 总迭代次数: 72
+2026-06-15 11:52:59,478 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 0), seasonal_order=(0, 0, 0, 7), AIC=8181.65
+2026-06-15 11:52:59,570 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 0), seasonal_order=(0, 0, 1, 7), AIC=7255.84
+2026-06-15 11:52:59,603 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 0), seasonal_order=(1, 0, 0, 7), AIC=5154.49
+2026-06-15 11:52:59,661 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 0), seasonal_order=(1, 0, 1, 7), AIC=5143.87
+2026-06-15 11:53:00,084 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 1), seasonal_order=(1, 0, 0, 7), AIC=4641.89
+2026-06-15 11:53:00,395 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 1), seasonal_order=(1, 0, 1, 7), AIC=4627.65
+2026-06-15 11:53:00,920 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 2), seasonal_order=(1, 0, 0, 7), AIC=4436.39
+2026-06-15 11:53:01,321 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 2), seasonal_order=(1, 0, 1, 7), AIC=4388.33
+2026-06-15 11:53:01,329 - src.sarima_model - INFO - 找到更优参数: order=(0, 1, 0), seasonal_order=(0, 0, 0, 7), AIC=3839.10
+2026-06-15 11:53:01,354 - src.sarima_model - INFO - 找到更优参数: order=(0, 1, 0), seasonal_order=(0, 0, 1, 7), AIC=3797.14
+2026-06-15 11:53:01,464 - src.sarima_model - INFO - 找到更优参数: order=(0, 1, 1), seasonal_order=(0, 0, 1, 7), AIC=3791.40
+2026-06-15 11:53:01,628 - src.sarima_model - INFO - 找到更优参数: order=(0, 1, 2), seasonal_order=(0, 0, 1, 7), AIC=3787.11
+2026-06-15 11:53:07,446 - src.sarima_model - INFO - 网格搜索完成, 最优参数: order=(0, 1, 2), seasonal_order=(0, 0, 1, 7), AIC=3787.11
+2026-06-15 11:53:07,446 - src.sarima_model - INFO - 使用参数训练模型: order=(0, 1, 2), seasonal_order=(0, 0, 1, 7)
+2026-06-15 11:53:07,494 - src.sarima_model - INFO - SARIMA模型训练完成, AIC=3787.11, BIC=3805.31
+2026-06-15 11:53:07,494 - __main__ - INFO - 阶段7: SARIMA诊断
+2026-06-15 11:53:08,454 - __main__ - INFO - 阶段8: 训练LSTM模型学习残差
+2026-06-15 11:53:08,454 - src.hybrid_model - INFO - 训练混合模型
+2026-06-15 11:53:08,454 - src.sarima_model - INFO - 开始训练SARIMA模型
+2026-06-15 11:53:08,454 - src.sarima_model - INFO - 开始SARIMA参数网格搜索
+2026-06-15 11:53:08,454 - src.sarima_model - INFO - 总迭代次数: 72
+2026-06-15 11:53:08,464 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 0), seasonal_order=(0, 0, 0, 7), AIC=8181.65
+2026-06-15 11:53:08,557 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 0), seasonal_order=(0, 0, 1, 7), AIC=7255.84
+2026-06-15 11:53:08,586 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 0), seasonal_order=(1, 0, 0, 7), AIC=5154.49
+2026-06-15 11:53:08,647 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 0), seasonal_order=(1, 0, 1, 7), AIC=5143.87
+2026-06-15 11:53:09,081 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 1), seasonal_order=(1, 0, 0, 7), AIC=4641.89
+2026-06-15 11:53:09,399 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 1), seasonal_order=(1, 0, 1, 7), AIC=4627.65
+2026-06-15 11:53:10,049 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 2), seasonal_order=(1, 0, 0, 7), AIC=4436.39
+2026-06-15 11:53:10,454 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 2), seasonal_order=(1, 0, 1, 7), AIC=4388.33
+2026-06-15 11:53:10,463 - src.sarima_model - INFO - 找到更优参数: order=(0, 1, 0), seasonal_order=(0, 0, 0, 7), AIC=3839.10
+2026-06-15 11:53:10,487 - src.sarima_model - INFO - 找到更优参数: order=(0, 1, 0), seasonal_order=(0, 0, 1, 7), AIC=3797.14
+2026-06-15 11:53:10,605 - src.sarima_model - INFO - 找到更优参数: order=(0, 1, 1), seasonal_order=(0, 0, 1, 7), AIC=3791.40
+2026-06-15 11:53:10,779 - src.sarima_model - INFO - 找到更优参数: order=(0, 1, 2), seasonal_order=(0, 0, 1, 7), AIC=3787.11
+2026-06-15 11:53:16,426 - src.sarima_model - INFO - 网格搜索完成, 最优参数: order=(0, 1, 2), seasonal_order=(0, 0, 1, 7), AIC=3787.11
+2026-06-15 11:53:16,427 - src.sarima_model - INFO - 使用参数训练模型: order=(0, 1, 2), seasonal_order=(0, 0, 1, 7)
+2026-06-15 11:53:16,476 - src.sarima_model - INFO - SARIMA模型训练完成, AIC=3787.11, BIC=3805.31
+2026-06-15 11:53:16,476 - src.sarima_model - INFO - 生成预测: start=0, end=708
+2026-06-15 11:53:16,477 - src.residual_extractor - INFO - 提取残差序列
+2026-06-15 11:53:16,477 - src.residual_extractor - INFO - 残差提取完成, 残差均值: 0.1810, 标准差: 4.8923
+2026-06-15 11:53:16,477 - src.residual_extractor - INFO - 准备LSTM输入数据, 窗口大小: 30
+2026-06-15 11:53:16,478 - src.residual_extractor - INFO - LSTM输入数据准备完成, X形状: (679, 30, 1), y形状: (679,)
+2026-06-15 11:53:16,478 - src.lstm_model - INFO - 构建LSTM模型, 输入形状: (30, 1)
+2026-06-15 11:53:16,756 - src.lstm_model - INFO - LSTM模型构建完成
+2026-06-15 11:53:16,756 - src.lstm_model - INFO - 开始训练LSTM模型
+2026-06-15 11:53:21,969 - src.lstm_model - INFO - LSTM模型训练完成
+2026-06-15 11:53:21,969 - src.residual_extractor - INFO - 分析残差统计特征
+2026-06-15 11:53:21,971 - src.residual_extractor - INFO - 残差分析完成: 均值=0.1810, 标准差=4.8923
+2026-06-15 11:53:21,971 - __main__ - INFO - 阶段9: LSTM训练可视化
+2026-06-15 11:53:22,307 - __main__ - INFO - 阶段10: 样本内预测
+2026-06-15 11:53:22,307 - src.hybrid_model - INFO - 混合模型样本内预测
+2026-06-15 11:53:22,307 - src.sarima_model - INFO - 生成预测: start=0, end=708
+2026-06-15 11:53:22,308 - src.residual_extractor - INFO - 提取残差序列
+2026-06-15 11:53:22,308 - src.residual_extractor - INFO - 残差提取完成, 残差均值: 0.1810, 标准差: 4.8923
+2026-06-15 11:53:22,308 - src.residual_extractor - INFO - 准备LSTM输入数据, 窗口大小: 30
+2026-06-15 11:53:22,308 - src.residual_extractor - INFO - LSTM输入数据准备完成, X形状: (679, 30, 1), y形状: (679,)
+2026-06-15 11:53:22,308 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (679, 30, 1)
+2026-06-15 11:53:22,832 - __main__ - INFO - 阶段11: 模型评估
+2026-06-15 11:53:22,838 - __main__ - INFO - 阶段12: 预测结果可视化
+2026-06-15 11:53:23,282 - __main__ - INFO - 阶段13: 未来预测
+2026-06-15 11:53:23,282 - src.hybrid_model - INFO - 混合模型预测, 预测天数: 30
+2026-06-15 11:53:23,282 - src.sarima_model - INFO - 生成未来30天预测(含置信区间)
+2026-06-15 11:53:23,283 - src.residual_extractor - INFO - 准备LSTM输入数据, 窗口大小: 30
+2026-06-15 11:53:23,284 - src.residual_extractor - INFO - LSTM输入数据准备完成, X形状: (679, 30, 1), y形状: (679,)
+2026-06-15 11:53:23,284 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 11:53:23,327 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 11:53:23,363 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 11:53:23,402 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 11:53:23,436 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 11:53:23,500 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 11:53:23,534 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 11:53:23,571 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 11:53:23,605 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 11:53:23,649 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 11:53:23,683 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 11:53:23,724 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 11:53:23,761 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 11:53:23,816 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 11:53:23,848 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 11:53:23,885 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 11:53:23,926 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 11:53:23,963 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 11:53:24,003 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 11:53:24,041 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 11:53:24,074 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 11:53:24,110 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 11:53:24,148 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 11:53:24,184 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 11:53:24,218 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 11:53:24,257 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 11:53:24,289 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 11:53:24,322 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 11:53:24,354 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 11:53:24,395 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 11:53:24,874 - matplotlib.category - INFO - Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+2026-06-15 11:53:24,874 - matplotlib.category - INFO - Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+2026-06-15 11:53:24,877 - matplotlib.category - INFO - Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+2026-06-15 11:53:24,877 - matplotlib.category - INFO - Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+2026-06-15 11:53:24,881 - matplotlib.category - INFO - Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+2026-06-15 11:53:24,882 - matplotlib.category - INFO - Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+2026-06-15 11:53:25,337 - __main__ - INFO - 阶段14: 保存模型
+2026-06-15 11:53:25,338 - src.hybrid_model - INFO - 保存混合模型组件
+2026-06-15 11:53:25,374 - src.sarima_model - INFO - SARIMA模型已保存到: outputs/models/sarima_model.pkl
+2026-06-15 11:53:25,394 - src.lstm_model - INFO - LSTM模型已保存到: outputs/models/lstm_model.h5
+2026-06-15 11:53:25,394 - src.hybrid_model - INFO - 混合模型组件保存完成
+2026-06-15 11:53:25,394 - __main__ - INFO - 阶段15: 保存预测结果
+2026-06-15 11:53:25,396 - __main__ - INFO - 阶段16: 生成实验报告
+2026-06-15 11:53:25,459 - __main__ - INFO - ============================================================
+2026-06-15 11:53:25,459 - __main__ - INFO - 预测系统运行完成！
+2026-06-15 11:53:25,459 - __main__ - INFO - ============================================================
+2026-06-15 11:56:28,898 - __main__ - INFO - ============================================================
+2026-06-15 11:56:28,898 - __main__ - INFO - 股票收盘价预测系统 - SARIMA + LSTM混合模型
+2026-06-15 11:56:28,898 - __main__ - INFO - ============================================================
+2026-06-15 11:56:28,898 - __main__ - INFO - 预测天数: 30
+2026-06-15 11:56:28,899 - __main__ - INFO - 阶段1: 数据加载
+2026-06-15 11:56:28,904 - src.data_loader - INFO - 从 data/raw/天承科技_raw.csv 加载数据, 共 709 条记录
+2026-06-15 11:56:28,904 - __main__ - INFO - 成功加载本地数据
+2026-06-15 11:56:28,904 - __main__ - INFO - 阶段2: 数据质量检查
+2026-06-15 11:56:28,904 - src.preprocess - INFO - 开始数据质量检查
+2026-06-15 11:56:28,908 - src.preprocess - INFO - 数据质量检查完成: 缺失值={'date': 0, 'close': 0}, 异常值=29, 重复值=0
+2026-06-15 11:56:28,908 - __main__ - INFO - 阶段3: 数据预处理
+2026-06-15 11:56:28,908 - src.preprocess - INFO - 开始数据预处理
+2026-06-15 11:56:28,908 - src.preprocess - INFO - 去除重复值
+2026-06-15 11:56:28,908 - src.preprocess - INFO - 去除重复值完成, 移除 0 条重复记录
+2026-06-15 11:56:28,908 - src.preprocess - INFO - 处理缺失值, 方法: interpolate
+2026-06-15 11:56:28,909 - src.preprocess - INFO - 缺失值处理完成, 剩余记录数: 709
+2026-06-15 11:56:28,909 - src.preprocess - INFO - 处理异常值, 方法: cap
+2026-06-15 11:56:28,910 - src.preprocess - INFO - 异常值处理完成
+2026-06-15 11:56:28,910 - src.preprocess - INFO - 计算滚动统计量, 窗口大小: 30
+2026-06-15 11:56:28,912 - src.preprocess - INFO - 滚动统计量计算完成
+2026-06-15 11:56:28,912 - src.preprocess - INFO - 数据预处理完成
+2026-06-15 11:56:28,918 - src.data_loader - INFO - 处理后数据已保存到: data/processed/processed_data.csv
+2026-06-15 11:56:28,918 - __main__ - INFO - 阶段4: 统计分析
+2026-06-15 11:56:28,918 - src.statistics_analysis - INFO - 开始统计分析
+2026-06-15 11:56:28,918 - src.statistics_analysis - INFO - 执行ADF平稳性检验
+2026-06-15 11:56:28,945 - src.statistics_analysis - INFO - ADF检验结果: Test Statistic=-1.5378, p-value=0.5148, 是否平稳=False
+2026-06-15 11:56:28,946 - src.statistics_analysis - INFO - 计算ACF, 滞后阶数: 40
+2026-06-15 11:56:28,946 - src.statistics_analysis - INFO - 计算PACF, 滞后阶数: 40
+2026-06-15 11:56:29,063 - src.statistics_analysis - INFO - 推荐AR阶数范围: p ∈ [1, 2]
+2026-06-15 11:56:29,063 - src.statistics_analysis - INFO - 推荐MA阶数范围: q ∈ [1, 5]
+2026-06-15 11:56:29,063 - src.statistics_analysis - INFO - 自动确定差分阶数d
+2026-06-15 11:56:29,063 - src.statistics_analysis - INFO - 执行ADF平稳性检验
+2026-06-15 11:56:29,081 - src.statistics_analysis - INFO - ADF检验结果: Test Statistic=-1.5378, p-value=0.5148, 是否平稳=False
+2026-06-15 11:56:29,081 - src.statistics_analysis - INFO - 进行1阶差分
+2026-06-15 11:56:29,081 - src.statistics_analysis - INFO - 1阶差分完成
+2026-06-15 11:56:29,081 - src.statistics_analysis - INFO - 执行ADF平稳性检验
+2026-06-15 11:56:29,098 - src.statistics_analysis - INFO - ADF检验结果: Test Statistic=-25.6730, p-value=0.0000, 是否平稳=True
+2026-06-15 11:56:29,098 - src.statistics_analysis - INFO - 1阶差分后序列平稳, d=1
+2026-06-15 11:56:29,098 - src.statistics_analysis - INFO - 进行1阶差分
+2026-06-15 11:56:29,099 - src.statistics_analysis - INFO - 1阶差分完成
+2026-06-15 11:56:29,099 - src.statistics_analysis - INFO - 进行2阶差分
+2026-06-15 11:56:29,099 - src.statistics_analysis - INFO - 2阶差分完成
+2026-06-15 11:56:29,099 - src.statistics_analysis - INFO - 执行ADF平稳性检验
+2026-06-15 11:56:29,116 - src.statistics_analysis - INFO - ADF检验结果: Test Statistic=-25.6730, p-value=0.0000, 是否平稳=True
+2026-06-15 11:56:29,116 - src.statistics_analysis - INFO - 执行ADF平稳性检验
+2026-06-15 11:56:29,137 - src.statistics_analysis - INFO - ADF检验结果: Test Statistic=-10.4671, p-value=0.0000, 是否平稳=True
+2026-06-15 11:56:29,137 - src.statistics_analysis - INFO - 统计分析完成
+2026-06-15 11:56:29,137 - __main__ - INFO - 阶段5: 可视化数据分析
+2026-06-15 11:56:31,957 - __main__ - INFO - 阶段6: 训练SARIMA模型
+2026-06-15 11:56:31,958 - src.sarima_model - INFO - 开始训练SARIMA模型
+2026-06-15 11:56:31,958 - src.sarima_model - INFO - 开始SARIMA参数网格搜索
+2026-06-15 11:56:31,958 - src.sarima_model - INFO - 总迭代次数: 72
+2026-06-15 11:56:31,967 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 0), seasonal_order=(0, 0, 0, 7), AIC=8181.65
+2026-06-15 11:56:32,059 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 0), seasonal_order=(0, 0, 1, 7), AIC=7255.84
+2026-06-15 11:56:32,089 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 0), seasonal_order=(1, 0, 0, 7), AIC=5154.49
+2026-06-15 11:56:32,149 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 0), seasonal_order=(1, 0, 1, 7), AIC=5143.87
+2026-06-15 11:56:32,570 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 1), seasonal_order=(1, 0, 0, 7), AIC=4641.89
+2026-06-15 11:56:32,907 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 1), seasonal_order=(1, 0, 1, 7), AIC=4627.65
+2026-06-15 11:56:33,454 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 2), seasonal_order=(1, 0, 0, 7), AIC=4436.39
+2026-06-15 11:56:33,856 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 2), seasonal_order=(1, 0, 1, 7), AIC=4388.33
+2026-06-15 11:56:33,866 - src.sarima_model - INFO - 找到更优参数: order=(0, 1, 0), seasonal_order=(0, 0, 0, 7), AIC=3839.10
+2026-06-15 11:56:33,889 - src.sarima_model - INFO - 找到更优参数: order=(0, 1, 0), seasonal_order=(0, 0, 1, 7), AIC=3797.14
+2026-06-15 11:56:33,996 - src.sarima_model - INFO - 找到更优参数: order=(0, 1, 1), seasonal_order=(0, 0, 1, 7), AIC=3791.40
+2026-06-15 11:56:34,151 - src.sarima_model - INFO - 找到更优参数: order=(0, 1, 2), seasonal_order=(0, 0, 1, 7), AIC=3787.11
+2026-06-15 11:56:39,811 - src.sarima_model - INFO - 网格搜索完成, 最优参数: order=(0, 1, 2), seasonal_order=(0, 0, 1, 7), AIC=3787.11
+2026-06-15 11:56:39,813 - src.sarima_model - INFO - 使用参数训练模型: order=(0, 1, 2), seasonal_order=(0, 0, 1, 7)
+2026-06-15 11:56:39,858 - src.sarima_model - INFO - SARIMA模型训练完成, AIC=3787.11, BIC=3805.31
+2026-06-15 11:56:39,858 - __main__ - INFO - 阶段7: SARIMA诊断
+2026-06-15 11:56:40,677 - __main__ - INFO - 阶段8: 训练LSTM模型学习残差
+2026-06-15 11:56:40,677 - src.hybrid_model - INFO - 训练混合模型
+2026-06-15 11:56:40,678 - src.sarima_model - INFO - 开始训练SARIMA模型
+2026-06-15 11:56:40,678 - src.sarima_model - INFO - 开始SARIMA参数网格搜索
+2026-06-15 11:56:40,678 - src.sarima_model - INFO - 总迭代次数: 72
+2026-06-15 11:56:40,684 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 0), seasonal_order=(0, 0, 0, 7), AIC=8181.65
+2026-06-15 11:56:40,773 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 0), seasonal_order=(0, 0, 1, 7), AIC=7255.84
+2026-06-15 11:56:40,801 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 0), seasonal_order=(1, 0, 0, 7), AIC=5154.49
+2026-06-15 11:56:40,865 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 0), seasonal_order=(1, 0, 1, 7), AIC=5143.87
+2026-06-15 11:56:41,275 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 1), seasonal_order=(1, 0, 0, 7), AIC=4641.89
+2026-06-15 11:56:41,588 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 1), seasonal_order=(1, 0, 1, 7), AIC=4627.65
+2026-06-15 11:56:42,119 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 2), seasonal_order=(1, 0, 0, 7), AIC=4436.39
+2026-06-15 11:56:42,530 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 2), seasonal_order=(1, 0, 1, 7), AIC=4388.33
+2026-06-15 11:56:42,540 - src.sarima_model - INFO - 找到更优参数: order=(0, 1, 0), seasonal_order=(0, 0, 0, 7), AIC=3839.10
+2026-06-15 11:56:42,564 - src.sarima_model - INFO - 找到更优参数: order=(0, 1, 0), seasonal_order=(0, 0, 1, 7), AIC=3797.14
+2026-06-15 11:56:42,676 - src.sarima_model - INFO - 找到更优参数: order=(0, 1, 1), seasonal_order=(0, 0, 1, 7), AIC=3791.40
+2026-06-15 11:56:42,836 - src.sarima_model - INFO - 找到更优参数: order=(0, 1, 2), seasonal_order=(0, 0, 1, 7), AIC=3787.11
+2026-06-15 11:56:48,634 - src.sarima_model - INFO - 网格搜索完成, 最优参数: order=(0, 1, 2), seasonal_order=(0, 0, 1, 7), AIC=3787.11
+2026-06-15 11:56:48,634 - src.sarima_model - INFO - 使用参数训练模型: order=(0, 1, 2), seasonal_order=(0, 0, 1, 7)
+2026-06-15 11:56:48,680 - src.sarima_model - INFO - SARIMA模型训练完成, AIC=3787.11, BIC=3805.31
+2026-06-15 11:56:48,680 - src.sarima_model - INFO - 生成预测: start=0, end=708
+2026-06-15 11:56:48,680 - src.residual_extractor - INFO - 提取残差序列
+2026-06-15 11:56:48,681 - src.residual_extractor - INFO - 残差提取完成, 残差均值: 0.1810, 标准差: 4.8923
+2026-06-15 11:56:48,681 - src.residual_extractor - INFO - 准备LSTM输入数据, 窗口大小: 30
+2026-06-15 11:56:48,681 - src.residual_extractor - INFO - LSTM输入数据准备完成, X形状: (679, 30, 1), y形状: (679,)
+2026-06-15 11:56:48,681 - src.lstm_model - INFO - 构建LSTM模型, 输入形状: (30, 1)
+2026-06-15 11:56:48,948 - src.lstm_model - INFO - LSTM模型构建完成
+2026-06-15 11:56:48,948 - src.lstm_model - INFO - 开始训练LSTM模型
+2026-06-15 11:56:53,893 - src.lstm_model - INFO - LSTM模型训练完成
+2026-06-15 11:56:53,893 - src.residual_extractor - INFO - 分析残差统计特征
+2026-06-15 11:56:53,895 - src.residual_extractor - INFO - 残差分析完成: 均值=0.1810, 标准差=4.8923
+2026-06-15 11:56:53,895 - __main__ - INFO - 阶段9: LSTM训练可视化
+2026-06-15 11:56:54,246 - __main__ - INFO - 阶段10: 样本内预测
+2026-06-15 11:56:54,246 - src.hybrid_model - INFO - 混合模型样本内预测
+2026-06-15 11:56:54,246 - src.sarima_model - INFO - 生成预测: start=0, end=708
+2026-06-15 11:56:54,246 - src.residual_extractor - INFO - 提取残差序列
+2026-06-15 11:56:54,247 - src.residual_extractor - INFO - 残差提取完成, 残差均值: 0.1810, 标准差: 4.8923
+2026-06-15 11:56:54,247 - src.residual_extractor - INFO - 准备LSTM输入数据, 窗口大小: 30
+2026-06-15 11:56:54,247 - src.residual_extractor - INFO - LSTM输入数据准备完成, X形状: (679, 30, 1), y形状: (679,)
+2026-06-15 11:56:54,247 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (679, 30, 1)
+2026-06-15 11:56:54,760 - __main__ - INFO - 阶段11: 模型评估
+2026-06-15 11:56:54,766 - __main__ - INFO - 阶段12: 预测结果可视化
+2026-06-15 11:56:55,171 - __main__ - INFO - 阶段13: 未来预测
+2026-06-15 11:56:55,171 - src.hybrid_model - INFO - 混合模型预测, 预测天数: 30
+2026-06-15 11:56:55,171 - src.sarima_model - INFO - 生成未来30天预测(含置信区间)
+2026-06-15 11:56:55,173 - src.residual_extractor - INFO - 准备LSTM输入数据, 窗口大小: 30
+2026-06-15 11:56:55,174 - src.residual_extractor - INFO - LSTM输入数据准备完成, X形状: (679, 30, 1), y形状: (679,)
+2026-06-15 11:56:55,174 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 11:56:55,212 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 11:56:55,251 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 11:56:55,291 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 11:56:55,329 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 11:56:55,376 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 11:56:55,430 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 11:56:55,463 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 11:56:55,505 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 11:56:55,541 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 11:56:55,575 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 11:56:55,610 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 11:56:55,644 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 11:56:55,679 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 11:56:55,712 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 11:56:55,747 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 11:56:55,784 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 11:56:55,817 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 11:56:55,851 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 11:56:55,883 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 11:56:55,917 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 11:56:55,954 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 11:56:56,002 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 11:56:56,037 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 11:56:56,074 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 11:56:56,113 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 11:56:56,147 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 11:56:56,183 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 11:56:56,219 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 11:56:56,253 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 11:56:56,744 - matplotlib.category - INFO - Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+2026-06-15 11:56:56,746 - matplotlib.category - INFO - Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+2026-06-15 11:56:56,748 - matplotlib.category - INFO - Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+2026-06-15 11:56:56,748 - matplotlib.category - INFO - Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+2026-06-15 11:56:56,753 - matplotlib.category - INFO - Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+2026-06-15 11:56:56,753 - matplotlib.category - INFO - Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+2026-06-15 11:56:57,222 - __main__ - INFO - 阶段14: 保存模型
+2026-06-15 11:56:57,222 - src.hybrid_model - INFO - 保存混合模型组件
+2026-06-15 11:56:57,263 - src.sarima_model - INFO - SARIMA模型已保存到: outputs/models/sarima_model.pkl
+2026-06-15 11:56:57,281 - src.lstm_model - INFO - LSTM模型已保存到: outputs/models/lstm_model.h5
+2026-06-15 11:56:57,281 - src.hybrid_model - INFO - 混合模型组件保存完成
+2026-06-15 11:56:57,281 - __main__ - INFO - 阶段15: 保存预测结果
+2026-06-15 11:56:57,283 - __main__ - INFO - 阶段16: 生成实验报告
+2026-06-15 11:56:57,293 - __main__ - INFO - ============================================================
+2026-06-15 11:56:57,293 - __main__ - INFO - 预测系统运行完成！
+2026-06-15 11:56:57,293 - __main__ - INFO - ============================================================
+2026-06-15 11:59:03,151 - __main__ - INFO - ============================================================
+2026-06-15 11:59:03,151 - __main__ - INFO - 股票收盘价预测系统 - SARIMA + LSTM混合模型
+2026-06-15 11:59:03,151 - __main__ - INFO - ============================================================
+2026-06-15 11:59:03,151 - __main__ - INFO - 预测天数: 30
+2026-06-15 11:59:03,152 - __main__ - INFO - 阶段1: 数据加载
+2026-06-15 11:59:03,157 - src.data_loader - INFO - 从 data/raw/天承科技_raw.csv 加载数据, 共 709 条记录
+2026-06-15 11:59:03,157 - __main__ - INFO - 成功加载本地数据
+2026-06-15 11:59:03,157 - __main__ - INFO - 阶段2: 数据质量检查
+2026-06-15 11:59:03,157 - src.preprocess - INFO - 开始数据质量检查
+2026-06-15 11:59:03,161 - src.preprocess - INFO - 数据质量检查完成: 缺失值={'date': 0, 'close': 0}, 异常值=29, 重复值=0
+2026-06-15 11:59:03,161 - __main__ - INFO - 阶段3: 数据预处理
+2026-06-15 11:59:03,161 - src.preprocess - INFO - 开始数据预处理
+2026-06-15 11:59:03,161 - src.preprocess - INFO - 去除重复值
+2026-06-15 11:59:03,162 - src.preprocess - INFO - 去除重复值完成, 移除 0 条重复记录
+2026-06-15 11:59:03,162 - src.preprocess - INFO - 处理缺失值, 方法: interpolate
+2026-06-15 11:59:03,162 - src.preprocess - INFO - 缺失值处理完成, 剩余记录数: 709
+2026-06-15 11:59:03,162 - src.preprocess - INFO - 处理异常值, 方法: cap
+2026-06-15 11:59:03,164 - src.preprocess - INFO - 异常值处理完成
+2026-06-15 11:59:03,164 - src.preprocess - INFO - 计算滚动统计量, 窗口大小: 30
+2026-06-15 11:59:03,165 - src.preprocess - INFO - 滚动统计量计算完成
+2026-06-15 11:59:03,165 - src.preprocess - INFO - 数据预处理完成
+2026-06-15 11:59:03,171 - src.data_loader - INFO - 处理后数据已保存到: data/processed/processed_data.csv
+2026-06-15 11:59:03,171 - __main__ - INFO - 阶段4: 统计分析
+2026-06-15 11:59:03,172 - src.statistics_analysis - INFO - 开始统计分析
+2026-06-15 11:59:03,173 - src.statistics_analysis - INFO - 执行ADF平稳性检验
+2026-06-15 11:59:03,199 - src.statistics_analysis - INFO - ADF检验结果: Test Statistic=-1.5378, p-value=0.5148, 是否平稳=False
+2026-06-15 11:59:03,199 - src.statistics_analysis - INFO - 计算ACF, 滞后阶数: 40
+2026-06-15 11:59:03,199 - src.statistics_analysis - INFO - 计算PACF, 滞后阶数: 40
+2026-06-15 11:59:03,350 - src.statistics_analysis - INFO - 推荐AR阶数范围: p ∈ [1, 2]
+2026-06-15 11:59:03,350 - src.statistics_analysis - INFO - 推荐MA阶数范围: q ∈ [1, 5]
+2026-06-15 11:59:03,350 - src.statistics_analysis - INFO - 自动确定差分阶数d
+2026-06-15 11:59:03,350 - src.statistics_analysis - INFO - 执行ADF平稳性检验
+2026-06-15 11:59:03,369 - src.statistics_analysis - INFO - ADF检验结果: Test Statistic=-1.5378, p-value=0.5148, 是否平稳=False
+2026-06-15 11:59:03,369 - src.statistics_analysis - INFO - 进行1阶差分
+2026-06-15 11:59:03,369 - src.statistics_analysis - INFO - 1阶差分完成
+2026-06-15 11:59:03,369 - src.statistics_analysis - INFO - 执行ADF平稳性检验
+2026-06-15 11:59:03,398 - src.statistics_analysis - INFO - ADF检验结果: Test Statistic=-25.6730, p-value=0.0000, 是否平稳=True
+2026-06-15 11:59:03,398 - src.statistics_analysis - INFO - 1阶差分后序列平稳, d=1
+2026-06-15 11:59:03,398 - src.statistics_analysis - INFO - 进行1阶差分
+2026-06-15 11:59:03,399 - src.statistics_analysis - INFO - 1阶差分完成
+2026-06-15 11:59:03,399 - src.statistics_analysis - INFO - 进行2阶差分
+2026-06-15 11:59:03,399 - src.statistics_analysis - INFO - 2阶差分完成
+2026-06-15 11:59:03,399 - src.statistics_analysis - INFO - 执行ADF平稳性检验
+2026-06-15 11:59:03,424 - src.statistics_analysis - INFO - ADF检验结果: Test Statistic=-25.6730, p-value=0.0000, 是否平稳=True
+2026-06-15 11:59:03,425 - src.statistics_analysis - INFO - 执行ADF平稳性检验
+2026-06-15 11:59:03,443 - src.statistics_analysis - INFO - ADF检验结果: Test Statistic=-10.4671, p-value=0.0000, 是否平稳=True
+2026-06-15 11:59:03,443 - src.statistics_analysis - INFO - 统计分析完成
+2026-06-15 11:59:03,443 - __main__ - INFO - 阶段5: 可视化数据分析
+2026-06-15 11:59:06,212 - __main__ - INFO - 阶段6: 训练SARIMA模型
+2026-06-15 11:59:06,213 - src.sarima_model - INFO - 开始训练SARIMA模型
+2026-06-15 11:59:06,213 - src.sarima_model - INFO - 开始SARIMA参数网格搜索
+2026-06-15 11:59:06,213 - src.sarima_model - INFO - 总迭代次数: 72
+2026-06-15 11:59:06,222 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 0), seasonal_order=(0, 0, 0, 7), AIC=8181.65
+2026-06-15 11:59:06,311 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 0), seasonal_order=(0, 0, 1, 7), AIC=7255.84
+2026-06-15 11:59:06,339 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 0), seasonal_order=(1, 0, 0, 7), AIC=5154.49
+2026-06-15 11:59:06,396 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 0), seasonal_order=(1, 0, 1, 7), AIC=5143.87
+2026-06-15 11:59:06,800 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 1), seasonal_order=(1, 0, 0, 7), AIC=4641.89
+2026-06-15 11:59:07,099 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 1), seasonal_order=(1, 0, 1, 7), AIC=4627.65
+2026-06-15 11:59:07,603 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 2), seasonal_order=(1, 0, 0, 7), AIC=4436.39
+2026-06-15 11:59:07,985 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 2), seasonal_order=(1, 0, 1, 7), AIC=4388.33
+2026-06-15 11:59:07,996 - src.sarima_model - INFO - 找到更优参数: order=(0, 1, 0), seasonal_order=(0, 0, 0, 7), AIC=3839.10
+2026-06-15 11:59:08,018 - src.sarima_model - INFO - 找到更优参数: order=(0, 1, 0), seasonal_order=(0, 0, 1, 7), AIC=3797.14
+2026-06-15 11:59:08,126 - src.sarima_model - INFO - 找到更优参数: order=(0, 1, 1), seasonal_order=(0, 0, 1, 7), AIC=3791.40
+2026-06-15 11:59:08,279 - src.sarima_model - INFO - 找到更优参数: order=(0, 1, 2), seasonal_order=(0, 0, 1, 7), AIC=3787.11
+2026-06-15 11:59:14,054 - src.sarima_model - INFO - 网格搜索完成, 最优参数: order=(0, 1, 2), seasonal_order=(0, 0, 1, 7), AIC=3787.11
+2026-06-15 11:59:14,055 - src.sarima_model - INFO - 使用参数训练模型: order=(0, 1, 2), seasonal_order=(0, 0, 1, 7)
+2026-06-15 11:59:14,098 - src.sarima_model - INFO - SARIMA模型训练完成, AIC=3787.11, BIC=3805.31
+2026-06-15 11:59:14,098 - __main__ - INFO - 阶段7: SARIMA诊断
+2026-06-15 11:59:14,918 - __main__ - INFO - 阶段8: 训练LSTM模型学习残差
+2026-06-15 11:59:14,918 - src.hybrid_model - INFO - 训练混合模型
+2026-06-15 11:59:14,918 - src.sarima_model - INFO - 开始训练SARIMA模型
+2026-06-15 11:59:14,918 - src.sarima_model - INFO - 开始SARIMA参数网格搜索
+2026-06-15 11:59:14,919 - src.sarima_model - INFO - 总迭代次数: 72
+2026-06-15 11:59:14,926 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 0), seasonal_order=(0, 0, 0, 7), AIC=8181.65
+2026-06-15 11:59:15,013 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 0), seasonal_order=(0, 0, 1, 7), AIC=7255.84
+2026-06-15 11:59:15,041 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 0), seasonal_order=(1, 0, 0, 7), AIC=5154.49
+2026-06-15 11:59:15,099 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 0), seasonal_order=(1, 0, 1, 7), AIC=5143.87
+2026-06-15 11:59:15,504 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 1), seasonal_order=(1, 0, 0, 7), AIC=4641.89
+2026-06-15 11:59:15,835 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 1), seasonal_order=(1, 0, 1, 7), AIC=4627.65
+2026-06-15 11:59:16,358 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 2), seasonal_order=(1, 0, 0, 7), AIC=4436.39
+2026-06-15 11:59:16,741 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 2), seasonal_order=(1, 0, 1, 7), AIC=4388.33
+2026-06-15 11:59:16,750 - src.sarima_model - INFO - 找到更优参数: order=(0, 1, 0), seasonal_order=(0, 0, 0, 7), AIC=3839.10
+2026-06-15 11:59:16,774 - src.sarima_model - INFO - 找到更优参数: order=(0, 1, 0), seasonal_order=(0, 0, 1, 7), AIC=3797.14
+2026-06-15 11:59:16,895 - src.sarima_model - INFO - 找到更优参数: order=(0, 1, 1), seasonal_order=(0, 0, 1, 7), AIC=3791.40
+2026-06-15 11:59:17,059 - src.sarima_model - INFO - 找到更优参数: order=(0, 1, 2), seasonal_order=(0, 0, 1, 7), AIC=3787.11
+2026-06-15 11:59:22,690 - src.sarima_model - INFO - 网格搜索完成, 最优参数: order=(0, 1, 2), seasonal_order=(0, 0, 1, 7), AIC=3787.11
+2026-06-15 11:59:22,690 - src.sarima_model - INFO - 使用参数训练模型: order=(0, 1, 2), seasonal_order=(0, 0, 1, 7)
+2026-06-15 11:59:22,737 - src.sarima_model - INFO - SARIMA模型训练完成, AIC=3787.11, BIC=3805.31
+2026-06-15 11:59:22,737 - src.sarima_model - INFO - 生成预测: start=0, end=708
+2026-06-15 11:59:22,737 - src.residual_extractor - INFO - 提取残差序列
+2026-06-15 11:59:22,738 - src.residual_extractor - INFO - 残差提取完成, 残差均值: 0.1810, 标准差: 4.8923
+2026-06-15 11:59:22,738 - src.residual_extractor - INFO - 准备LSTM输入数据, 窗口大小: 30
+2026-06-15 11:59:22,739 - src.residual_extractor - INFO - LSTM输入数据准备完成, X形状: (679, 30, 1), y形状: (679,)
+2026-06-15 11:59:22,739 - src.lstm_model - INFO - 构建LSTM模型, 输入形状: (30, 1)
+2026-06-15 11:59:23,019 - src.lstm_model - INFO - LSTM模型构建完成
+2026-06-15 11:59:23,020 - src.lstm_model - INFO - 开始训练LSTM模型
+2026-06-15 11:59:27,771 - src.lstm_model - INFO - LSTM模型训练完成
+2026-06-15 11:59:27,771 - src.residual_extractor - INFO - 分析残差统计特征
+2026-06-15 11:59:27,773 - src.residual_extractor - INFO - 残差分析完成: 均值=0.1810, 标准差=4.8923
+2026-06-15 11:59:27,773 - __main__ - INFO - 阶段9: LSTM训练可视化
+2026-06-15 11:59:28,098 - __main__ - INFO - 阶段10: 样本内预测
+2026-06-15 11:59:28,098 - src.hybrid_model - INFO - 混合模型样本内预测
+2026-06-15 11:59:28,098 - src.sarima_model - INFO - 生成预测: start=0, end=708
+2026-06-15 11:59:28,098 - src.residual_extractor - INFO - 提取残差序列
+2026-06-15 11:59:28,099 - src.residual_extractor - INFO - 残差提取完成, 残差均值: 0.1810, 标准差: 4.8923
+2026-06-15 11:59:28,099 - src.residual_extractor - INFO - 准备LSTM输入数据, 窗口大小: 30
+2026-06-15 11:59:28,099 - src.residual_extractor - INFO - LSTM输入数据准备完成, X形状: (679, 30, 1), y形状: (679,)
+2026-06-15 11:59:28,099 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (679, 30, 1)
+2026-06-15 11:59:28,627 - __main__ - INFO - 阶段11: 模型评估
+2026-06-15 11:59:28,641 - __main__ - INFO - 阶段12: 预测结果可视化
+2026-06-15 11:59:29,047 - __main__ - INFO - 阶段13: 未来预测
+2026-06-15 11:59:29,047 - src.hybrid_model - INFO - 混合模型预测, 预测天数: 30
+2026-06-15 11:59:29,047 - src.sarima_model - INFO - 生成未来30天预测(含置信区间)
+2026-06-15 11:59:29,048 - src.residual_extractor - INFO - 准备LSTM输入数据, 窗口大小: 30
+2026-06-15 11:59:29,050 - src.residual_extractor - INFO - LSTM输入数据准备完成, X形状: (679, 30, 1), y形状: (679,)
+2026-06-15 11:59:29,050 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 11:59:29,085 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 11:59:29,125 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 11:59:29,160 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 11:59:29,198 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 11:59:29,232 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 11:59:29,267 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 11:59:29,301 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 11:59:29,337 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 11:59:29,367 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 11:59:29,399 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 11:59:29,433 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 11:59:29,468 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 11:59:29,501 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 11:59:29,533 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 11:59:29,565 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 11:59:29,597 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 11:59:29,651 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 11:59:29,692 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 11:59:29,724 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 11:59:29,759 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 11:59:29,792 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 11:59:29,824 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 11:59:29,858 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 11:59:29,893 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 11:59:29,922 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 11:59:29,955 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 11:59:29,986 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 11:59:30,018 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 11:59:30,050 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 11:59:30,468 - matplotlib.category - INFO - Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+2026-06-15 11:59:30,468 - matplotlib.category - INFO - Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+2026-06-15 11:59:30,472 - matplotlib.category - INFO - Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+2026-06-15 11:59:30,472 - matplotlib.category - INFO - Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+2026-06-15 11:59:30,476 - matplotlib.category - INFO - Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+2026-06-15 11:59:30,477 - matplotlib.category - INFO - Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+2026-06-15 11:59:30,898 - __main__ - INFO - 阶段14: 保存模型
+2026-06-15 11:59:30,898 - src.hybrid_model - INFO - 保存混合模型组件
+2026-06-15 11:59:30,931 - src.sarima_model - INFO - SARIMA模型已保存到: outputs/models/sarima_model.pkl
+2026-06-15 11:59:30,949 - src.lstm_model - INFO - LSTM模型已保存到: outputs/models/lstm_model.h5
+2026-06-15 11:59:30,949 - src.hybrid_model - INFO - 混合模型组件保存完成
+2026-06-15 11:59:30,949 - __main__ - INFO - 阶段15: 保存预测结果
+2026-06-15 11:59:30,951 - __main__ - INFO - 阶段16: 生成实验报告
+2026-06-15 11:59:30,959 - __main__ - INFO - ============================================================
+2026-06-15 11:59:30,959 - __main__ - INFO - 预测系统运行完成！
+2026-06-15 11:59:30,959 - __main__ - INFO - ============================================================
+2026-06-15 14:13:25,339 - __main__ - INFO - ============================================================
+2026-06-15 14:13:25,339 - __main__ - INFO - 股票收盘价预测系统 - SARIMA + LSTM混合模型
+2026-06-15 14:13:25,340 - __main__ - INFO - ============================================================
+2026-06-15 14:13:25,340 - __main__ - INFO - 预测天数: 30
+2026-06-15 14:13:25,340 - __main__ - INFO - 阶段1: 数据加载
+2026-06-15 14:13:25,352 - src.data_loader - INFO - 从 data/raw/天承科技_raw.csv 加载数据, 共 709 条记录
+2026-06-15 14:13:25,352 - __main__ - INFO - 成功加载本地数据
+2026-06-15 14:13:25,353 - __main__ - INFO - 阶段2: 数据质量检查
+2026-06-15 14:13:25,353 - src.preprocess - INFO - 开始数据质量检查
+2026-06-15 14:13:25,360 - src.preprocess - INFO - 数据质量检查完成: 缺失值={'date': 0, 'close': 0}, 异常值=29, 重复值=0
+2026-06-15 14:13:25,360 - __main__ - INFO - 阶段3: 数据预处理
+2026-06-15 14:13:25,360 - src.preprocess - INFO - 开始数据预处理
+2026-06-15 14:13:25,360 - src.preprocess - INFO - 去除重复值
+2026-06-15 14:13:25,361 - src.preprocess - INFO - 去除重复值完成, 移除 0 条重复记录
+2026-06-15 14:13:25,361 - src.preprocess - INFO - 处理缺失值, 方法: interpolate
+2026-06-15 14:13:25,366 - src.preprocess - INFO - 缺失值处理完成, 剩余记录数: 709
+2026-06-15 14:13:25,366 - src.preprocess - INFO - 处理异常值, 方法: cap
+2026-06-15 14:13:25,370 - src.preprocess - INFO - 异常值处理完成
+2026-06-15 14:13:25,372 - src.preprocess - INFO - 计算滚动统计量, 窗口大小: 30
+2026-06-15 14:13:25,376 - src.preprocess - INFO - 滚动统计量计算完成
+2026-06-15 14:13:25,376 - src.preprocess - INFO - 数据预处理完成
+2026-06-15 14:13:25,386 - src.data_loader - INFO - 处理后数据已保存到: data/processed/processed_data.csv
+2026-06-15 14:13:25,386 - __main__ - INFO - 阶段4: 统计分析
+2026-06-15 14:13:25,386 - src.statistics_analysis - INFO - 开始统计分析
+2026-06-15 14:13:25,390 - src.statistics_analysis - INFO - 执行ADF平稳性检验
+2026-06-15 14:13:25,425 - src.statistics_analysis - INFO - ADF检验结果: Test Statistic=-1.5378, p-value=0.5148, 是否平稳=False
+2026-06-15 14:13:25,425 - src.statistics_analysis - INFO - 计算ACF, 滞后阶数: 40
+2026-06-15 14:13:25,428 - src.statistics_analysis - INFO - 计算PACF, 滞后阶数: 40
+2026-06-15 14:13:25,918 - src.statistics_analysis - INFO - 推荐AR阶数范围: p ∈ [1, 2]
+2026-06-15 14:13:25,919 - src.statistics_analysis - INFO - 推荐MA阶数范围: q ∈ [1, 5]
+2026-06-15 14:13:25,919 - src.statistics_analysis - INFO - 自动确定差分阶数d
+2026-06-15 14:13:25,919 - src.statistics_analysis - INFO - 执行ADF平稳性检验
+2026-06-15 14:13:25,941 - src.statistics_analysis - INFO - ADF检验结果: Test Statistic=-1.5378, p-value=0.5148, 是否平稳=False
+2026-06-15 14:13:25,941 - src.statistics_analysis - INFO - 进行1阶差分
+2026-06-15 14:13:25,970 - src.statistics_analysis - INFO - 1阶差分完成
+2026-06-15 14:13:25,970 - src.statistics_analysis - INFO - 执行ADF平稳性检验
+2026-06-15 14:13:26,013 - src.statistics_analysis - INFO - ADF检验结果: Test Statistic=-25.6730, p-value=0.0000, 是否平稳=True
+2026-06-15 14:13:26,013 - src.statistics_analysis - INFO - 1阶差分后序列平稳, d=1
+2026-06-15 14:13:26,013 - src.statistics_analysis - INFO - 进行1阶差分
+2026-06-15 14:13:26,013 - src.statistics_analysis - INFO - 1阶差分完成
+2026-06-15 14:13:26,013 - src.statistics_analysis - INFO - 进行2阶差分
+2026-06-15 14:13:26,014 - src.statistics_analysis - INFO - 2阶差分完成
+2026-06-15 14:13:26,014 - src.statistics_analysis - INFO - 执行ADF平稳性检验
+2026-06-15 14:13:26,043 - src.statistics_analysis - INFO - ADF检验结果: Test Statistic=-25.6730, p-value=0.0000, 是否平稳=True
+2026-06-15 14:13:26,043 - src.statistics_analysis - INFO - 执行ADF平稳性检验
+2026-06-15 14:13:26,070 - src.statistics_analysis - INFO - ADF检验结果: Test Statistic=-10.4671, p-value=0.0000, 是否平稳=True
+2026-06-15 14:13:26,070 - src.statistics_analysis - INFO - 统计分析完成
+2026-06-15 14:13:26,070 - __main__ - INFO - 阶段5: 可视化数据分析
+2026-06-15 14:13:31,160 - __main__ - INFO - 阶段6: 训练SARIMA模型
+2026-06-15 14:13:31,160 - src.sarima_model - INFO - 开始训练SARIMA模型
+2026-06-15 14:13:31,160 - src.sarima_model - INFO - 开始SARIMA参数网格搜索
+2026-06-15 14:13:31,160 - src.sarima_model - INFO - 总迭代次数: 72
+2026-06-15 14:13:31,210 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 0), seasonal_order=(0, 0, 0, 7), AIC=8181.65
+2026-06-15 14:13:31,384 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 0), seasonal_order=(0, 0, 1, 7), AIC=7255.84
+2026-06-15 14:13:31,432 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 0), seasonal_order=(1, 0, 0, 7), AIC=5154.49
+2026-06-15 14:13:31,556 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 0), seasonal_order=(1, 0, 1, 7), AIC=5143.87
+2026-06-15 14:13:32,431 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 1), seasonal_order=(1, 0, 0, 7), AIC=4641.89
+2026-06-15 14:13:33,163 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 1), seasonal_order=(1, 0, 1, 7), AIC=4627.65
+2026-06-15 14:13:34,101 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 2), seasonal_order=(1, 0, 0, 7), AIC=4436.39
+2026-06-15 14:13:34,830 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 2), seasonal_order=(1, 0, 1, 7), AIC=4388.33
+2026-06-15 14:13:34,854 - src.sarima_model - INFO - 找到更优参数: order=(0, 1, 0), seasonal_order=(0, 0, 0, 7), AIC=3839.10
+2026-06-15 14:13:34,901 - src.sarima_model - INFO - 找到更优参数: order=(0, 1, 0), seasonal_order=(0, 0, 1, 7), AIC=3797.14
+2026-06-15 14:13:35,069 - src.sarima_model - INFO - 找到更优参数: order=(0, 1, 1), seasonal_order=(0, 0, 1, 7), AIC=3791.40
+2026-06-15 14:13:35,406 - src.sarima_model - INFO - 找到更优参数: order=(0, 1, 2), seasonal_order=(0, 0, 1, 7), AIC=3787.11
+2026-06-15 14:13:46,161 - src.sarima_model - INFO - 网格搜索完成, 最优参数: order=(0, 1, 2), seasonal_order=(0, 0, 1, 7), AIC=3787.11
+2026-06-15 14:13:46,163 - src.sarima_model - INFO - 使用参数训练模型: order=(0, 1, 2), seasonal_order=(0, 0, 1, 7)
+2026-06-15 14:13:46,240 - src.sarima_model - INFO - SARIMA模型训练完成, AIC=3787.11, BIC=3805.31
+2026-06-15 14:13:46,240 - __main__ - INFO - 阶段7: SARIMA诊断
+2026-06-15 14:13:47,758 - __main__ - INFO - 阶段8: 训练LSTM模型学习残差
+2026-06-15 14:13:47,758 - src.hybrid_model - INFO - 训练混合模型
+2026-06-15 14:13:47,760 - src.lstm_model - INFO - 未找到调优参数文件，使用默认配置
+2026-06-15 14:13:47,760 - src.sarima_model - INFO - 开始训练SARIMA模型
+2026-06-15 14:13:47,760 - src.sarima_model - INFO - 开始SARIMA参数网格搜索
+2026-06-15 14:13:47,760 - src.sarima_model - INFO - 总迭代次数: 72
+2026-06-15 14:13:47,770 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 0), seasonal_order=(0, 0, 0, 7), AIC=8181.65
+2026-06-15 14:13:47,940 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 0), seasonal_order=(0, 0, 1, 7), AIC=7255.84
+2026-06-15 14:13:47,986 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 0), seasonal_order=(1, 0, 0, 7), AIC=5154.49
+2026-06-15 14:13:48,101 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 0), seasonal_order=(1, 0, 1, 7), AIC=5143.87
+2026-06-15 14:13:48,834 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 1), seasonal_order=(1, 0, 0, 7), AIC=4641.89
+2026-06-15 14:13:49,399 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 1), seasonal_order=(1, 0, 1, 7), AIC=4627.65
+2026-06-15 14:13:50,438 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 2), seasonal_order=(1, 0, 0, 7), AIC=4436.39
+2026-06-15 14:13:51,249 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 2), seasonal_order=(1, 0, 1, 7), AIC=4388.33
+2026-06-15 14:13:51,263 - src.sarima_model - INFO - 找到更优参数: order=(0, 1, 0), seasonal_order=(0, 0, 0, 7), AIC=3839.10
+2026-06-15 14:13:51,296 - src.sarima_model - INFO - 找到更优参数: order=(0, 1, 0), seasonal_order=(0, 0, 1, 7), AIC=3797.14
+2026-06-15 14:13:51,466 - src.sarima_model - INFO - 找到更优参数: order=(0, 1, 1), seasonal_order=(0, 0, 1, 7), AIC=3791.40
+2026-06-15 14:13:51,704 - src.sarima_model - INFO - 找到更优参数: order=(0, 1, 2), seasonal_order=(0, 0, 1, 7), AIC=3787.11
+2026-06-15 14:14:01,595 - src.sarima_model - INFO - 网格搜索完成, 最优参数: order=(0, 1, 2), seasonal_order=(0, 0, 1, 7), AIC=3787.11
+2026-06-15 14:14:01,600 - src.sarima_model - INFO - 使用参数训练模型: order=(0, 1, 2), seasonal_order=(0, 0, 1, 7)
+2026-06-15 14:14:01,692 - src.sarima_model - INFO - SARIMA模型训练完成, AIC=3787.11, BIC=3805.31
+2026-06-15 14:14:01,692 - src.sarima_model - INFO - 生成预测: start=0, end=708
+2026-06-15 14:14:01,694 - src.residual_extractor - INFO - 提取残差序列
+2026-06-15 14:14:01,694 - src.residual_extractor - INFO - 残差提取完成, 残差均值: 0.1810, 标准差: 4.8923
+2026-06-15 14:14:01,694 - src.residual_extractor - INFO - 准备LSTM输入数据, 窗口大小: 30
+2026-06-15 14:14:01,695 - src.residual_extractor - INFO - LSTM输入数据准备完成, X形状: (679, 30, 1), y形状: (679,)
+2026-06-15 14:14:01,695 - src.lstm_model - INFO - 构建LSTM模型, 输入形状: (30, 1)
+2026-06-15 14:14:02,313 - src.lstm_model - INFO - LSTM模型构建完成
+2026-06-15 14:14:02,313 - src.lstm_model - INFO - 开始训练LSTM模型
+2026-06-15 14:14:10,690 - src.lstm_model - INFO - LSTM模型训练完成
+2026-06-15 14:14:10,691 - src.residual_extractor - INFO - 分析残差统计特征
+2026-06-15 14:14:10,693 - src.residual_extractor - INFO - 残差分析完成: 均值=0.1810, 标准差=4.8923
+2026-06-15 14:14:10,693 - __main__ - INFO - 阶段9: LSTM训练可视化
+2026-06-15 14:14:11,272 - __main__ - INFO - 阶段10: 样本内预测
+2026-06-15 14:14:11,272 - src.hybrid_model - INFO - 混合模型样本内预测
+2026-06-15 14:14:11,272 - src.sarima_model - INFO - 生成预测: start=0, end=708
+2026-06-15 14:14:11,272 - src.residual_extractor - INFO - 提取残差序列
+2026-06-15 14:14:11,273 - src.residual_extractor - INFO - 残差提取完成, 残差均值: 0.1810, 标准差: 4.8923
+2026-06-15 14:14:11,273 - src.residual_extractor - INFO - 准备LSTM输入数据, 窗口大小: 30
+2026-06-15 14:14:11,274 - src.residual_extractor - INFO - LSTM输入数据准备完成, X形状: (679, 30, 1), y形状: (679,)
+2026-06-15 14:14:11,274 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (679, 30, 1)
+2026-06-15 14:14:12,129 - __main__ - INFO - 阶段11: 模型评估
+2026-06-15 14:14:12,140 - __main__ - INFO - 阶段12: 预测结果可视化
+2026-06-15 14:14:12,713 - __main__ - INFO - 阶段13: 未来预测
+2026-06-15 14:14:12,714 - src.hybrid_model - INFO - 混合模型预测, 预测天数: 30
+2026-06-15 14:14:12,714 - src.sarima_model - INFO - 生成未来30天预测(含置信区间)
+2026-06-15 14:14:12,744 - src.residual_extractor - INFO - 准备LSTM输入数据, 窗口大小: 30
+2026-06-15 14:14:12,745 - src.residual_extractor - INFO - LSTM输入数据准备完成, X形状: (679, 30, 1), y形状: (679,)
+2026-06-15 14:14:12,745 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 14:14:12,809 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 14:14:12,889 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 14:14:12,949 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 14:14:13,004 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 14:14:13,068 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 14:14:13,130 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 14:14:13,192 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 14:14:13,252 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 14:14:13,315 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 14:14:13,376 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 14:14:13,438 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 14:14:13,498 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 14:14:13,559 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 14:14:13,624 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 14:14:13,684 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 14:14:13,736 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 14:14:13,789 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 14:14:13,843 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 14:14:13,900 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 14:14:13,949 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 14:14:14,002 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 14:14:14,054 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 14:14:14,111 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 14:14:14,186 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 14:14:14,245 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 14:14:14,304 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 14:14:14,357 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 14:14:14,411 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 14:14:14,468 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 14:14:15,181 - matplotlib.category - INFO - Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+2026-06-15 14:14:15,183 - matplotlib.category - INFO - Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+2026-06-15 14:14:15,186 - matplotlib.category - INFO - Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+2026-06-15 14:14:15,186 - matplotlib.category - INFO - Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+2026-06-15 14:14:15,197 - matplotlib.category - INFO - Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+2026-06-15 14:14:15,197 - matplotlib.category - INFO - Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+2026-06-15 14:14:16,107 - __main__ - INFO - 阶段14: 保存模型
+2026-06-15 14:14:16,107 - src.hybrid_model - INFO - 保存混合模型组件
+2026-06-15 14:14:16,185 - src.sarima_model - INFO - SARIMA模型已保存到: outputs/models/sarima_model.pkl
+2026-06-15 14:14:16,215 - src.lstm_model - INFO - LSTM模型已保存到: outputs/models/lstm_model.h5
+2026-06-15 14:14:16,215 - src.hybrid_model - INFO - 混合模型组件保存完成
+2026-06-15 14:14:16,215 - __main__ - INFO - 阶段15: 保存预测结果
+2026-06-15 14:14:16,219 - __main__ - INFO - 阶段16: 生成实验报告
+2026-06-15 14:14:16,240 - __main__ - INFO - ============================================================
+2026-06-15 14:14:16,240 - __main__ - INFO - 预测系统运行完成！
+2026-06-15 14:14:16,240 - __main__ - INFO - ============================================================
+2026-06-15 15:59:54,647 - __main__ - INFO - ============================================================
+2026-06-15 15:59:54,648 - __main__ - INFO - 股票收盘价预测系统 - SARIMA + LSTM混合模型
+2026-06-15 15:59:54,648 - __main__ - INFO - ============================================================
+2026-06-15 15:59:54,648 - __main__ - INFO - 预测天数: 30
+2026-06-15 15:59:54,648 - __main__ - INFO - 阶段1: 数据加载
+2026-06-15 15:59:54,653 - src.data_loader - INFO - 从 data/raw/天承科技_raw.csv 加载数据, 共 709 条记录
+2026-06-15 15:59:54,653 - __main__ - INFO - 成功加载本地数据
+2026-06-15 15:59:54,653 - __main__ - INFO - 阶段2: 数据质量检查
+2026-06-15 15:59:54,653 - src.preprocess - INFO - 开始数据质量检查
+2026-06-15 15:59:54,656 - src.preprocess - INFO - 数据质量检查完成: 缺失值={'date': 0, 'close': 0}, 异常值=29, 重复值=0
+2026-06-15 15:59:54,656 - __main__ - INFO - 阶段3: 数据预处理
+2026-06-15 15:59:54,656 - src.preprocess - INFO - 开始数据预处理
+2026-06-15 15:59:54,656 - src.preprocess - INFO - 去除重复值
+2026-06-15 15:59:54,657 - src.preprocess - INFO - 去除重复值完成, 移除 0 条重复记录
+2026-06-15 15:59:54,657 - src.preprocess - INFO - 处理缺失值, 方法: interpolate
+2026-06-15 15:59:54,658 - src.preprocess - INFO - 缺失值处理完成, 剩余记录数: 709
+2026-06-15 15:59:54,658 - src.preprocess - INFO - 处理异常值, 方法: cap
+2026-06-15 15:59:54,659 - src.preprocess - INFO - 异常值处理完成
+2026-06-15 15:59:54,660 - src.preprocess - INFO - 计算滚动统计量, 窗口大小: 30
+2026-06-15 15:59:54,661 - src.preprocess - INFO - 滚动统计量计算完成
+2026-06-15 15:59:54,661 - src.preprocess - INFO - 数据预处理完成
+2026-06-15 15:59:54,669 - src.data_loader - INFO - 处理后数据已保存到: data/processed/processed_data.csv
+2026-06-15 15:59:54,669 - __main__ - INFO - 阶段4: 统计分析
+2026-06-15 15:59:54,669 - src.statistics_analysis - INFO - 开始统计分析
+2026-06-15 15:59:54,670 - src.statistics_analysis - INFO - 执行ADF平稳性检验
+2026-06-15 15:59:54,698 - src.statistics_analysis - INFO - ADF检验结果: Test Statistic=-1.5378, p-value=0.5148, 是否平稳=False
+2026-06-15 15:59:54,698 - src.statistics_analysis - INFO - 计算ACF, 滞后阶数: 40
+2026-06-15 15:59:54,699 - src.statistics_analysis - INFO - 计算PACF, 滞后阶数: 40
+2026-06-15 15:59:54,818 - src.statistics_analysis - INFO - 推荐AR阶数范围: p ∈ [1, 2]
+2026-06-15 15:59:54,818 - src.statistics_analysis - INFO - 推荐MA阶数范围: q ∈ [1, 5]
+2026-06-15 15:59:54,818 - src.statistics_analysis - INFO - 自动确定差分阶数d
+2026-06-15 15:59:54,818 - src.statistics_analysis - INFO - 执行ADF平稳性检验
+2026-06-15 15:59:54,834 - src.statistics_analysis - INFO - ADF检验结果: Test Statistic=-1.5378, p-value=0.5148, 是否平稳=False
+2026-06-15 15:59:54,834 - src.statistics_analysis - INFO - 进行1阶差分
+2026-06-15 15:59:54,836 - src.statistics_analysis - INFO - 1阶差分完成
+2026-06-15 15:59:54,836 - src.statistics_analysis - INFO - 执行ADF平稳性检验
+2026-06-15 15:59:54,851 - src.statistics_analysis - INFO - ADF检验结果: Test Statistic=-25.6730, p-value=0.0000, 是否平稳=True
+2026-06-15 15:59:54,852 - src.statistics_analysis - INFO - 1阶差分后序列平稳, d=1
+2026-06-15 15:59:54,852 - src.statistics_analysis - INFO - 进行1阶差分
+2026-06-15 15:59:54,852 - src.statistics_analysis - INFO - 1阶差分完成
+2026-06-15 15:59:54,852 - src.statistics_analysis - INFO - 进行2阶差分
+2026-06-15 15:59:54,852 - src.statistics_analysis - INFO - 2阶差分完成
+2026-06-15 15:59:54,852 - src.statistics_analysis - INFO - 执行ADF平稳性检验
+2026-06-15 15:59:54,867 - src.statistics_analysis - INFO - ADF检验结果: Test Statistic=-25.6730, p-value=0.0000, 是否平稳=True
+2026-06-15 15:59:54,867 - src.statistics_analysis - INFO - 执行ADF平稳性检验
+2026-06-15 15:59:54,885 - src.statistics_analysis - INFO - ADF检验结果: Test Statistic=-10.4671, p-value=0.0000, 是否平稳=True
+2026-06-15 15:59:54,885 - src.statistics_analysis - INFO - 统计分析完成
+2026-06-15 15:59:54,885 - __main__ - INFO - 阶段5: 可视化数据分析
+2026-06-15 15:59:57,862 - __main__ - INFO - 阶段6: 训练SARIMA模型
+2026-06-15 15:59:57,862 - src.sarima_model - INFO - 开始训练SARIMA模型
+2026-06-15 15:59:57,862 - src.sarima_model - INFO - 开始SARIMA参数网格搜索
+2026-06-15 15:59:57,862 - src.sarima_model - INFO - 总迭代次数: 72
+2026-06-15 15:59:57,875 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 0), seasonal_order=(0, 0, 0, 7), AIC=8181.65
+2026-06-15 15:59:57,970 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 0), seasonal_order=(0, 0, 1, 7), AIC=7255.84
+2026-06-15 15:59:57,998 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 0), seasonal_order=(1, 0, 0, 7), AIC=5154.49
+2026-06-15 15:59:58,056 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 0), seasonal_order=(1, 0, 1, 7), AIC=5143.87
+2026-06-15 15:59:59,043 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 1), seasonal_order=(1, 0, 0, 7), AIC=4641.89
+2026-06-15 16:00:00,758 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 1), seasonal_order=(1, 0, 1, 7), AIC=4627.65
+2026-06-15 16:00:03,184 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 2), seasonal_order=(1, 0, 0, 7), AIC=4436.39
+2026-06-15 16:00:04,923 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 2), seasonal_order=(1, 0, 1, 7), AIC=4388.33
+2026-06-15 16:00:04,958 - src.sarima_model - INFO - 找到更优参数: order=(0, 1, 0), seasonal_order=(0, 0, 0, 7), AIC=3839.10
+2026-06-15 16:00:05,061 - src.sarima_model - INFO - 找到更优参数: order=(0, 1, 0), seasonal_order=(0, 0, 1, 7), AIC=3797.14
+2026-06-15 16:00:05,575 - src.sarima_model - INFO - 找到更优参数: order=(0, 1, 1), seasonal_order=(0, 0, 1, 7), AIC=3791.40
+2026-06-15 16:00:06,509 - src.sarima_model - INFO - 找到更优参数: order=(0, 1, 2), seasonal_order=(0, 0, 1, 7), AIC=3787.11
+2026-06-15 16:00:33,333 - src.sarima_model - INFO - 网格搜索完成, 最优参数: order=(0, 1, 2), seasonal_order=(0, 0, 1, 7), AIC=3787.11
+2026-06-15 16:00:33,335 - src.sarima_model - INFO - 使用参数训练模型: order=(0, 1, 2), seasonal_order=(0, 0, 1, 7)
+2026-06-15 16:00:33,541 - src.sarima_model - INFO - SARIMA模型训练完成, AIC=3787.11, BIC=3805.31
+2026-06-15 16:00:33,542 - __main__ - INFO - 阶段7: SARIMA诊断
+2026-06-15 16:00:37,184 - __main__ - INFO - 阶段8: 训练LSTM模型学习残差
+2026-06-15 16:00:37,184 - src.hybrid_model - INFO - 训练混合模型
+2026-06-15 16:00:37,191 - src.lstm_model - INFO - 已加载调优参数: {'num_layers': 2, 'layer_units': 256, 'dropout_rate': 0.4, 'learning_rate': 0.006852615233677144, 'optimizer': 'adam', 'use_gru': False, 'batch_size': 16}
+2026-06-15 16:00:37,191 - src.sarima_model - INFO - 开始训练SARIMA模型
+2026-06-15 16:00:37,191 - src.sarima_model - INFO - 开始SARIMA参数网格搜索
+2026-06-15 16:00:37,191 - src.sarima_model - INFO - 总迭代次数: 72
+2026-06-15 16:00:37,215 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 0), seasonal_order=(0, 0, 0, 7), AIC=8181.65
+2026-06-15 16:00:37,648 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 0), seasonal_order=(0, 0, 1, 7), AIC=7255.84
+2026-06-15 16:00:37,783 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 0), seasonal_order=(1, 0, 0, 7), AIC=5154.49
+2026-06-15 16:00:38,060 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 0), seasonal_order=(1, 0, 1, 7), AIC=5143.87
+2026-06-15 16:00:39,937 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 1), seasonal_order=(1, 0, 0, 7), AIC=4641.89
+2026-06-15 16:00:41,723 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 1), seasonal_order=(1, 0, 1, 7), AIC=4627.65
+2026-06-15 16:00:44,159 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 2), seasonal_order=(1, 0, 0, 7), AIC=4436.39
+2026-06-15 16:00:46,025 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 2), seasonal_order=(1, 0, 1, 7), AIC=4388.33
+2026-06-15 16:00:46,068 - src.sarima_model - INFO - 找到更优参数: order=(0, 1, 0), seasonal_order=(0, 0, 0, 7), AIC=3839.10
+2026-06-15 16:00:46,155 - src.sarima_model - INFO - 找到更优参数: order=(0, 1, 0), seasonal_order=(0, 0, 1, 7), AIC=3797.14
+2026-06-15 16:00:46,693 - src.sarima_model - INFO - 找到更优参数: order=(0, 1, 1), seasonal_order=(0, 0, 1, 7), AIC=3791.40
+2026-06-15 16:00:47,711 - src.sarima_model - INFO - 找到更优参数: order=(0, 1, 2), seasonal_order=(0, 0, 1, 7), AIC=3787.11
+2026-06-15 16:01:16,189 - src.sarima_model - INFO - 网格搜索完成, 最优参数: order=(0, 1, 2), seasonal_order=(0, 0, 1, 7), AIC=3787.11
+2026-06-15 16:01:16,192 - src.sarima_model - INFO - 使用参数训练模型: order=(0, 1, 2), seasonal_order=(0, 0, 1, 7)
+2026-06-15 16:01:16,446 - src.sarima_model - INFO - SARIMA模型训练完成, AIC=3787.11, BIC=3805.31
+2026-06-15 16:01:16,446 - src.sarima_model - INFO - 生成预测: start=0, end=708
+2026-06-15 16:01:16,447 - src.residual_extractor - INFO - 提取残差序列
+2026-06-15 16:01:16,448 - src.residual_extractor - INFO - 残差提取完成, 残差均值: 0.1810, 标准差: 4.8923
+2026-06-15 16:01:16,448 - src.residual_extractor - INFO - 准备LSTM输入数据, 窗口大小: 30
+2026-06-15 16:01:16,449 - src.residual_extractor - INFO - LSTM输入数据准备完成, X形状: (679, 30, 1), y形状: (679,)
+2026-06-15 16:01:16,449 - src.lstm_model - INFO - 构建LSTM模型, 输入形状: (30, 1)
+2026-06-15 16:02:48,856 - __main__ - INFO - ============================================================
+2026-06-15 16:02:48,856 - __main__ - INFO - 股票收盘价预测系统 - SARIMA + LSTM混合模型
+2026-06-15 16:02:48,856 - __main__ - INFO - ============================================================
+2026-06-15 16:02:48,856 - __main__ - INFO - 预测天数: 30
+2026-06-15 16:02:48,856 - __main__ - INFO - 阶段1: 数据加载
+2026-06-15 16:02:48,878 - src.data_loader - INFO - 从 data/raw/天承科技_raw.csv 加载数据, 共 709 条记录
+2026-06-15 16:02:48,878 - __main__ - INFO - 成功加载本地数据
+2026-06-15 16:02:48,879 - __main__ - INFO - 阶段2: 数据质量检查
+2026-06-15 16:02:48,879 - src.preprocess - INFO - 开始数据质量检查
+2026-06-15 16:02:48,891 - src.preprocess - INFO - 数据质量检查完成: 缺失值={'date': 0, 'close': 0}, 异常值=29, 重复值=0
+2026-06-15 16:02:48,891 - __main__ - INFO - 阶段3: 数据预处理
+2026-06-15 16:02:48,892 - src.preprocess - INFO - 开始数据预处理
+2026-06-15 16:02:48,892 - src.preprocess - INFO - 去除重复值
+2026-06-15 16:02:48,893 - src.preprocess - INFO - 去除重复值完成, 移除 0 条重复记录
+2026-06-15 16:02:48,893 - src.preprocess - INFO - 处理缺失值, 方法: interpolate
+2026-06-15 16:02:48,897 - src.preprocess - INFO - 缺失值处理完成, 剩余记录数: 709
+2026-06-15 16:02:48,898 - src.preprocess - INFO - 处理异常值, 方法: cap
+2026-06-15 16:02:48,902 - src.preprocess - INFO - 异常值处理完成
+2026-06-15 16:02:48,902 - src.preprocess - INFO - 计算滚动统计量, 窗口大小: 30
+2026-06-15 16:02:48,910 - src.preprocess - INFO - 滚动统计量计算完成
+2026-06-15 16:02:48,910 - src.preprocess - INFO - 数据预处理完成
+2026-06-15 16:02:48,930 - src.data_loader - INFO - 处理后数据已保存到: data/processed/processed_data.csv
+2026-06-15 16:02:48,931 - __main__ - INFO - 阶段4: 统计分析
+2026-06-15 16:02:48,931 - src.statistics_analysis - INFO - 开始统计分析
+2026-06-15 16:02:48,934 - src.statistics_analysis - INFO - 执行ADF平稳性检验
+2026-06-15 16:02:49,027 - src.statistics_analysis - INFO - ADF检验结果: Test Statistic=-1.5378, p-value=0.5148, 是否平稳=False
+2026-06-15 16:02:49,028 - src.statistics_analysis - INFO - 计算ACF, 滞后阶数: 40
+2026-06-15 16:02:49,028 - src.statistics_analysis - INFO - 计算PACF, 滞后阶数: 40
+2026-06-15 16:02:49,646 - src.statistics_analysis - INFO - 推荐AR阶数范围: p ∈ [1, 2]
+2026-06-15 16:02:49,646 - src.statistics_analysis - INFO - 推荐MA阶数范围: q ∈ [1, 5]
+2026-06-15 16:02:49,647 - src.statistics_analysis - INFO - 自动确定差分阶数d
+2026-06-15 16:02:49,647 - src.statistics_analysis - INFO - 执行ADF平稳性检验
+2026-06-15 16:02:49,717 - src.statistics_analysis - INFO - ADF检验结果: Test Statistic=-1.5378, p-value=0.5148, 是否平稳=False
+2026-06-15 16:02:49,719 - src.statistics_analysis - INFO - 进行1阶差分
+2026-06-15 16:02:49,720 - src.statistics_analysis - INFO - 1阶差分完成
+2026-06-15 16:02:49,720 - src.statistics_analysis - INFO - 执行ADF平稳性检验
+2026-06-15 16:02:49,781 - src.statistics_analysis - INFO - ADF检验结果: Test Statistic=-25.6730, p-value=0.0000, 是否平稳=True
+2026-06-15 16:02:49,781 - src.statistics_analysis - INFO - 1阶差分后序列平稳, d=1
+2026-06-15 16:02:49,781 - src.statistics_analysis - INFO - 进行1阶差分
+2026-06-15 16:02:49,785 - src.statistics_analysis - INFO - 1阶差分完成
+2026-06-15 16:02:49,786 - src.statistics_analysis - INFO - 进行2阶差分
+2026-06-15 16:02:49,787 - src.statistics_analysis - INFO - 2阶差分完成
+2026-06-15 16:02:49,787 - src.statistics_analysis - INFO - 执行ADF平稳性检验
+2026-06-15 16:02:49,863 - src.statistics_analysis - INFO - ADF检验结果: Test Statistic=-25.6730, p-value=0.0000, 是否平稳=True
+2026-06-15 16:02:49,863 - src.statistics_analysis - INFO - 执行ADF平稳性检验
+2026-06-15 16:02:49,935 - src.statistics_analysis - INFO - ADF检验结果: Test Statistic=-10.4671, p-value=0.0000, 是否平稳=True
+2026-06-15 16:02:49,936 - src.statistics_analysis - INFO - 统计分析完成
+2026-06-15 16:02:49,936 - __main__ - INFO - 阶段5: 可视化数据分析
+2026-06-15 16:03:03,287 - __main__ - INFO - 阶段6: 训练SARIMA模型
+2026-06-15 16:03:03,288 - src.sarima_model - INFO - 开始训练SARIMA模型
+2026-06-15 16:03:03,288 - src.sarima_model - INFO - 开始SARIMA参数网格搜索
+2026-06-15 16:03:03,288 - src.sarima_model - INFO - 总迭代次数: 72
+2026-06-15 16:03:03,337 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 0), seasonal_order=(0, 0, 0, 7), AIC=8181.65
+2026-06-15 16:03:03,885 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 0), seasonal_order=(0, 0, 1, 7), AIC=7255.84
+2026-06-15 16:03:04,133 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 0), seasonal_order=(1, 0, 0, 7), AIC=5154.49
+2026-06-15 16:03:04,420 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 0), seasonal_order=(1, 0, 1, 7), AIC=5143.87
+2026-06-15 16:03:06,314 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 1), seasonal_order=(1, 0, 0, 7), AIC=4641.89
+2026-06-15 16:03:08,049 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 1), seasonal_order=(1, 0, 1, 7), AIC=4627.65
+2026-06-15 16:03:11,123 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 2), seasonal_order=(1, 0, 0, 7), AIC=4436.39
+2026-06-15 16:03:13,092 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 2), seasonal_order=(1, 0, 1, 7), AIC=4388.33
+2026-06-15 16:03:13,132 - src.sarima_model - INFO - 找到更优参数: order=(0, 1, 0), seasonal_order=(0, 0, 0, 7), AIC=3839.10
+2026-06-15 16:03:13,221 - src.sarima_model - INFO - 找到更优参数: order=(0, 1, 0), seasonal_order=(0, 0, 1, 7), AIC=3797.14
+2026-06-15 16:03:13,752 - src.sarima_model - INFO - 找到更优参数: order=(0, 1, 1), seasonal_order=(0, 0, 1, 7), AIC=3791.40
+2026-06-15 16:03:14,608 - src.sarima_model - INFO - 找到更优参数: order=(0, 1, 2), seasonal_order=(0, 0, 1, 7), AIC=3787.11
+2026-06-15 16:03:43,465 - src.sarima_model - INFO - 网格搜索完成, 最优参数: order=(0, 1, 2), seasonal_order=(0, 0, 1, 7), AIC=3787.11
+2026-06-15 16:03:43,470 - src.sarima_model - INFO - 使用参数训练模型: order=(0, 1, 2), seasonal_order=(0, 0, 1, 7)
+2026-06-15 16:03:43,654 - src.sarima_model - INFO - SARIMA模型训练完成, AIC=3787.11, BIC=3805.31
+2026-06-15 16:03:43,656 - __main__ - INFO - 阶段7: SARIMA诊断
+2026-06-15 16:03:47,381 - __main__ - INFO - 阶段8: 训练LSTM模型学习残差
+2026-06-15 16:03:47,381 - src.hybrid_model - INFO - 训练混合模型
+2026-06-15 16:03:47,386 - src.lstm_model - INFO - 已加载调优参数: {'num_layers': 2, 'layer_units': 256, 'dropout_rate': 0.4, 'learning_rate': 0.006852615233677144, 'optimizer': 'adam', 'use_gru': False, 'batch_size': 16}
+2026-06-15 16:03:47,387 - src.sarima_model - INFO - 开始训练SARIMA模型
+2026-06-15 16:03:47,387 - src.sarima_model - INFO - 开始SARIMA参数网格搜索
+2026-06-15 16:03:47,387 - src.sarima_model - INFO - 总迭代次数: 72
+2026-06-15 16:03:47,414 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 0), seasonal_order=(0, 0, 0, 7), AIC=8181.65
+2026-06-15 16:03:47,853 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 0), seasonal_order=(0, 0, 1, 7), AIC=7255.84
+2026-06-15 16:03:47,946 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 0), seasonal_order=(1, 0, 0, 7), AIC=5154.49
+2026-06-15 16:03:48,198 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 0), seasonal_order=(1, 0, 1, 7), AIC=5143.87
+2026-06-15 16:03:49,991 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 1), seasonal_order=(1, 0, 0, 7), AIC=4641.89
+2026-06-15 16:03:51,540 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 1), seasonal_order=(1, 0, 1, 7), AIC=4627.65
+2026-06-15 16:03:53,873 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 2), seasonal_order=(1, 0, 0, 7), AIC=4436.39
+2026-06-15 16:03:55,711 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 2), seasonal_order=(1, 0, 1, 7), AIC=4388.33
+2026-06-15 16:03:55,765 - src.sarima_model - INFO - 找到更优参数: order=(0, 1, 0), seasonal_order=(0, 0, 0, 7), AIC=3839.10
+2026-06-15 16:03:55,874 - src.sarima_model - INFO - 找到更优参数: order=(0, 1, 0), seasonal_order=(0, 0, 1, 7), AIC=3797.14
+2026-06-15 16:03:56,466 - src.sarima_model - INFO - 找到更优参数: order=(0, 1, 1), seasonal_order=(0, 0, 1, 7), AIC=3791.40
+2026-06-15 16:03:57,177 - src.sarima_model - INFO - 找到更优参数: order=(0, 1, 2), seasonal_order=(0, 0, 1, 7), AIC=3787.11
+2026-06-15 16:04:32,245 - src.sarima_model - INFO - 网格搜索完成, 最优参数: order=(0, 1, 2), seasonal_order=(0, 0, 1, 7), AIC=3787.11
+2026-06-15 16:04:32,249 - src.sarima_model - INFO - 使用参数训练模型: order=(0, 1, 2), seasonal_order=(0, 0, 1, 7)
+2026-06-15 16:04:32,455 - src.sarima_model - INFO - SARIMA模型训练完成, AIC=3787.11, BIC=3805.31
+2026-06-15 16:04:32,458 - src.sarima_model - INFO - 生成预测: start=0, end=708
+2026-06-15 16:04:32,462 - src.residual_extractor - INFO - 提取残差序列
+2026-06-15 16:04:32,463 - src.residual_extractor - INFO - 残差提取完成, 残差均值: 0.1810, 标准差: 4.8923
+2026-06-15 16:04:32,463 - src.residual_extractor - INFO - 准备LSTM输入数据, 窗口大小: 30
+2026-06-15 16:04:32,465 - src.residual_extractor - INFO - LSTM输入数据准备完成, X形状: (679, 30, 1), y形状: (679,)
+2026-06-15 16:04:32,465 - src.lstm_model - INFO - 构建LSTM模型, 输入形状: (30, 1)
+2026-06-15 16:04:33,867 - src.lstm_model - INFO - LSTM模型构建完成
+2026-06-15 16:04:33,868 - src.lstm_model - INFO - 开始训练LSTM模型
+2026-06-15 16:06:51,796 - src.lstm_model - INFO - LSTM模型训练完成
+2026-06-15 16:06:51,796 - src.residual_extractor - INFO - 分析残差统计特征
+2026-06-15 16:06:51,807 - src.residual_extractor - INFO - 残差分析完成: 均值=0.1810, 标准差=4.8923
+2026-06-15 16:06:51,816 - __main__ - INFO - 阶段9: LSTM训练可视化
+2026-06-15 16:06:53,198 - __main__ - INFO - 阶段10: 样本内预测
+2026-06-15 16:06:53,198 - src.hybrid_model - INFO - 混合模型样本内预测
+2026-06-15 16:06:53,198 - src.sarima_model - INFO - 生成预测: start=0, end=708
+2026-06-15 16:06:53,200 - src.residual_extractor - INFO - 提取残差序列
+2026-06-15 16:06:53,201 - src.residual_extractor - INFO - 残差提取完成, 残差均值: 0.1810, 标准差: 4.8923
+2026-06-15 16:06:53,201 - src.residual_extractor - INFO - 准备LSTM输入数据, 窗口大小: 30
+2026-06-15 16:06:53,201 - src.residual_extractor - INFO - LSTM输入数据准备完成, X形状: (679, 30, 1), y形状: (679,)
+2026-06-15 16:06:53,201 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (679, 30, 1)
+2026-06-15 16:06:58,025 - __main__ - INFO - 阶段11: 模型评估
+2026-06-15 16:06:58,062 - __main__ - INFO - 阶段12: 预测结果可视化
+2026-06-15 16:06:59,684 - __main__ - INFO - 阶段13: 未来预测
+2026-06-15 16:06:59,684 - src.hybrid_model - INFO - 混合模型预测, 预测天数: 30
+2026-06-15 16:06:59,684 - src.sarima_model - INFO - 生成未来30天预测(含置信区间)
+2026-06-15 16:06:59,695 - src.residual_extractor - INFO - 准备LSTM输入数据, 窗口大小: 30
+2026-06-15 16:06:59,696 - src.residual_extractor - INFO - LSTM输入数据准备完成, X形状: (679, 30, 1), y形状: (679,)
+2026-06-15 16:06:59,697 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 16:06:59,839 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 16:07:00,010 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 16:07:00,168 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 16:07:00,301 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 16:07:00,443 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 16:07:00,600 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 16:07:00,743 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 16:07:00,940 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 16:07:02,142 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 16:07:02,352 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 16:07:02,515 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 16:07:02,675 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 16:07:02,865 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 16:07:03,025 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 16:07:03,168 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 16:07:03,322 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 16:07:03,496 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 16:07:03,633 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 16:07:03,765 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 16:07:03,897 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 16:07:04,037 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 16:07:04,168 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 16:07:04,328 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 16:07:04,486 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 16:07:04,679 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 16:07:04,842 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 16:07:04,988 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 16:07:05,129 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 16:07:05,272 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 16:07:07,066 - matplotlib.category - INFO - Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+2026-06-15 16:07:07,068 - matplotlib.category - INFO - Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+2026-06-15 16:07:07,080 - matplotlib.category - INFO - Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+2026-06-15 16:07:07,081 - matplotlib.category - INFO - Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+2026-06-15 16:07:07,103 - matplotlib.category - INFO - Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+2026-06-15 16:07:07,104 - matplotlib.category - INFO - Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+2026-06-15 16:07:09,035 - __main__ - INFO - 阶段14: 保存模型
+2026-06-15 16:07:09,035 - src.hybrid_model - INFO - 保存混合模型组件
+2026-06-15 16:07:09,087 - src.sarima_model - INFO - SARIMA模型已保存到: outputs/models/sarima_model.pkl
+2026-06-15 16:07:09,196 - src.lstm_model - INFO - LSTM模型已保存到: outputs/models/lstm_model.h5
+2026-06-15 16:07:09,196 - src.hybrid_model - INFO - 混合模型组件保存完成
+2026-06-15 16:07:09,196 - __main__ - INFO - 阶段15: 保存预测结果
+2026-06-15 16:07:09,204 - __main__ - INFO - 阶段16: 生成实验报告
+2026-06-15 16:07:09,263 - __main__ - INFO - ============================================================
+2026-06-15 16:07:09,263 - __main__ - INFO - 预测系统运行完成！
+2026-06-15 16:07:09,265 - __main__ - INFO - ============================================================
+2026-06-15 16:43:47,064 - __main__ - INFO - ============================================================
+2026-06-15 16:43:47,065 - __main__ - INFO - 股票收盘价预测系统 - SARIMA + LSTM混合模型
+2026-06-15 16:43:47,065 - __main__ - INFO - ============================================================
+2026-06-15 16:43:47,065 - __main__ - INFO - 预测天数: 30
+2026-06-15 16:43:47,067 - __main__ - INFO - 阶段1: 数据加载
+2026-06-15 16:43:47,109 - src.data_loader - INFO - 从 data/raw/天承科技_raw.csv 加载数据, 共 709 条记录
+2026-06-15 16:43:47,110 - __main__ - INFO - 成功加载本地数据
+2026-06-15 16:43:47,110 - __main__ - INFO - 阶段2: 数据质量检查
+2026-06-15 16:43:47,110 - src.preprocess - INFO - 开始数据质量检查
+2026-06-15 16:43:47,125 - src.preprocess - INFO - 数据质量检查完成: 缺失值={'date': 0, 'close': 0}, 异常值=29, 重复值=0
+2026-06-15 16:43:47,125 - __main__ - INFO - 阶段3: 数据预处理
+2026-06-15 16:43:47,125 - src.preprocess - INFO - 开始数据预处理
+2026-06-15 16:43:47,125 - src.preprocess - INFO - 去除重复值
+2026-06-15 16:43:47,127 - src.preprocess - INFO - 去除重复值完成, 移除 0 条重复记录
+2026-06-15 16:43:47,128 - src.preprocess - INFO - 处理缺失值, 方法: interpolate
+2026-06-15 16:43:47,135 - src.preprocess - INFO - 缺失值处理完成, 剩余记录数: 709
+2026-06-15 16:43:47,135 - src.preprocess - INFO - 处理异常值, 方法: cap
+2026-06-15 16:43:47,139 - src.preprocess - INFO - 异常值处理完成
+2026-06-15 16:43:47,139 - src.preprocess - INFO - 计算滚动统计量, 窗口大小: 30
+2026-06-15 16:43:47,151 - src.preprocess - INFO - 滚动统计量计算完成
+2026-06-15 16:43:47,151 - src.preprocess - INFO - 数据预处理完成
+2026-06-15 16:43:47,178 - src.data_loader - INFO - 处理后数据已保存到: data/processed/processed_data.csv
+2026-06-15 16:43:47,178 - __main__ - INFO - 阶段4: 统计分析
+2026-06-15 16:43:47,178 - src.statistics_analysis - INFO - 开始统计分析
+2026-06-15 16:43:47,184 - src.statistics_analysis - INFO - 执行ADF平稳性检验
+2026-06-15 16:43:47,250 - src.statistics_analysis - INFO - ADF检验结果: Test Statistic=-1.5378, p-value=0.5148, 是否平稳=False
+2026-06-15 16:43:47,251 - src.statistics_analysis - INFO - 计算ACF, 滞后阶数: 40
+2026-06-15 16:43:47,252 - src.statistics_analysis - INFO - 计算PACF, 滞后阶数: 40
+2026-06-15 16:43:47,890 - src.statistics_analysis - INFO - 推荐AR阶数范围: p ∈ [1, 2]
+2026-06-15 16:43:47,890 - src.statistics_analysis - INFO - 推荐MA阶数范围: q ∈ [1, 5]
+2026-06-15 16:43:47,891 - src.statistics_analysis - INFO - 自动确定差分阶数d
+2026-06-15 16:43:47,891 - src.statistics_analysis - INFO - 执行ADF平稳性检验
+2026-06-15 16:43:47,942 - src.statistics_analysis - INFO - ADF检验结果: Test Statistic=-1.5378, p-value=0.5148, 是否平稳=False
+2026-06-15 16:43:47,942 - src.statistics_analysis - INFO - 进行1阶差分
+2026-06-15 16:43:47,943 - src.statistics_analysis - INFO - 1阶差分完成
+2026-06-15 16:43:47,944 - src.statistics_analysis - INFO - 执行ADF平稳性检验
+2026-06-15 16:43:47,996 - src.statistics_analysis - INFO - ADF检验结果: Test Statistic=-25.6730, p-value=0.0000, 是否平稳=True
+2026-06-15 16:43:47,996 - src.statistics_analysis - INFO - 1阶差分后序列平稳, d=1
+2026-06-15 16:43:47,997 - src.statistics_analysis - INFO - 进行1阶差分
+2026-06-15 16:43:47,999 - src.statistics_analysis - INFO - 1阶差分完成
+2026-06-15 16:43:48,000 - src.statistics_analysis - INFO - 进行2阶差分
+2026-06-15 16:43:48,002 - src.statistics_analysis - INFO - 2阶差分完成
+2026-06-15 16:43:48,003 - src.statistics_analysis - INFO - 执行ADF平稳性检验
+2026-06-15 16:43:48,046 - src.statistics_analysis - INFO - ADF检验结果: Test Statistic=-25.6730, p-value=0.0000, 是否平稳=True
+2026-06-15 16:43:48,046 - src.statistics_analysis - INFO - 执行ADF平稳性检验
+2026-06-15 16:43:48,110 - src.statistics_analysis - INFO - ADF检验结果: Test Statistic=-10.4671, p-value=0.0000, 是否平稳=True
+2026-06-15 16:43:48,110 - src.statistics_analysis - INFO - 统计分析完成
+2026-06-15 16:43:48,111 - __main__ - INFO - 阶段5: 可视化数据分析
+2026-06-15 16:44:04,776 - __main__ - INFO - 阶段6: 训练SARIMA模型
+2026-06-15 16:44:04,776 - src.sarima_model - INFO - 开始训练SARIMA模型
+2026-06-15 16:44:04,776 - src.sarima_model - INFO - 开始SARIMA参数网格搜索
+2026-06-15 16:44:04,776 - src.sarima_model - INFO - 总迭代次数: 72
+2026-06-15 16:44:04,810 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 0), seasonal_order=(0, 0, 0, 7), AIC=8181.65
+2026-06-15 16:44:05,191 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 0), seasonal_order=(0, 0, 1, 7), AIC=7255.84
+2026-06-15 16:44:05,325 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 0), seasonal_order=(1, 0, 0, 7), AIC=5154.49
+2026-06-15 16:44:05,617 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 0), seasonal_order=(1, 0, 1, 7), AIC=5143.87
+2026-06-15 16:44:07,624 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 1), seasonal_order=(1, 0, 0, 7), AIC=4641.89
+2026-06-15 16:44:09,364 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 1), seasonal_order=(1, 0, 1, 7), AIC=4627.65
+2026-06-15 16:44:11,787 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 2), seasonal_order=(1, 0, 0, 7), AIC=4436.39
+2026-06-15 16:44:13,592 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 2), seasonal_order=(1, 0, 1, 7), AIC=4388.33
+2026-06-15 16:44:13,635 - src.sarima_model - INFO - 找到更优参数: order=(0, 1, 0), seasonal_order=(0, 0, 0, 7), AIC=3839.10
+2026-06-15 16:44:13,722 - src.sarima_model - INFO - 找到更优参数: order=(0, 1, 0), seasonal_order=(0, 0, 1, 7), AIC=3797.14
+2026-06-15 16:44:14,135 - src.sarima_model - INFO - 找到更优参数: order=(0, 1, 1), seasonal_order=(0, 0, 1, 7), AIC=3791.40
+2026-06-15 16:44:14,842 - src.sarima_model - INFO - 找到更优参数: order=(0, 1, 2), seasonal_order=(0, 0, 1, 7), AIC=3787.11
+2026-06-15 16:44:41,956 - src.sarima_model - INFO - 网格搜索完成, 最优参数: order=(0, 1, 2), seasonal_order=(0, 0, 1, 7), AIC=3787.11
+2026-06-15 16:44:41,960 - src.sarima_model - INFO - 使用参数训练模型: order=(0, 1, 2), seasonal_order=(0, 0, 1, 7)
+2026-06-15 16:44:42,157 - src.sarima_model - INFO - SARIMA模型训练完成, AIC=3787.11, BIC=3805.31
+2026-06-15 16:44:42,158 - __main__ - INFO - 阶段7: SARIMA诊断
+2026-06-15 16:44:45,593 - __main__ - INFO - 阶段8: 训练LSTM模型学习残差
+2026-06-15 16:44:45,593 - src.hybrid_model - INFO - 训练混合模型
+2026-06-15 16:44:45,597 - src.lstm_model - INFO - 已加载调优参数: {'num_layers': 2, 'layer_units': 256, 'dropout_rate': 0.4, 'learning_rate': 0.006852615233677144, 'optimizer': 'adam', 'use_gru': False, 'batch_size': 16}
+2026-06-15 16:44:45,598 - src.sarima_model - INFO - 开始训练SARIMA模型
+2026-06-15 16:44:45,598 - src.sarima_model - INFO - 开始SARIMA参数网格搜索
+2026-06-15 16:44:45,599 - src.sarima_model - INFO - 总迭代次数: 72
+2026-06-15 16:44:45,624 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 0), seasonal_order=(0, 0, 0, 7), AIC=8181.65
+2026-06-15 16:44:45,939 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 0), seasonal_order=(0, 0, 1, 7), AIC=7255.84
+2026-06-15 16:44:46,055 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 0), seasonal_order=(1, 0, 0, 7), AIC=5154.49
+2026-06-15 16:44:46,268 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 0), seasonal_order=(1, 0, 1, 7), AIC=5143.87
+2026-06-15 16:44:47,793 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 1), seasonal_order=(1, 0, 0, 7), AIC=4641.89
+2026-06-15 16:44:49,095 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 1), seasonal_order=(1, 0, 1, 7), AIC=4627.65
+2026-06-15 16:44:51,575 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 2), seasonal_order=(1, 0, 0, 7), AIC=4436.39
+2026-06-15 16:44:53,130 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 2), seasonal_order=(1, 0, 1, 7), AIC=4388.33
+2026-06-15 16:44:53,175 - src.sarima_model - INFO - 找到更优参数: order=(0, 1, 0), seasonal_order=(0, 0, 0, 7), AIC=3839.10
+2026-06-15 16:44:53,272 - src.sarima_model - INFO - 找到更优参数: order=(0, 1, 0), seasonal_order=(0, 0, 1, 7), AIC=3797.14
+2026-06-15 16:44:53,739 - src.sarima_model - INFO - 找到更优参数: order=(0, 1, 1), seasonal_order=(0, 0, 1, 7), AIC=3791.40
+2026-06-15 16:44:54,407 - src.sarima_model - INFO - 找到更优参数: order=(0, 1, 2), seasonal_order=(0, 0, 1, 7), AIC=3787.11
+2026-06-15 16:45:19,209 - src.sarima_model - INFO - 网格搜索完成, 最优参数: order=(0, 1, 2), seasonal_order=(0, 0, 1, 7), AIC=3787.11
+2026-06-15 16:45:19,225 - src.sarima_model - INFO - 使用参数训练模型: order=(0, 1, 2), seasonal_order=(0, 0, 1, 7)
+2026-06-15 16:45:19,576 - src.sarima_model - INFO - SARIMA模型训练完成, AIC=3787.11, BIC=3805.31
+2026-06-15 16:45:19,576 - src.sarima_model - INFO - 生成预测: start=0, end=708
+2026-06-15 16:45:19,578 - src.residual_extractor - INFO - 提取残差序列
+2026-06-15 16:45:19,578 - src.residual_extractor - INFO - 残差提取完成, 残差均值: 0.1810, 标准差: 4.8923
+2026-06-15 16:45:19,578 - src.residual_extractor - INFO - 准备LSTM输入数据, 窗口大小: 30
+2026-06-15 16:45:19,579 - src.residual_extractor - INFO - LSTM输入数据准备完成, X形状: (679, 30, 1), y形状: (679,)
+2026-06-15 16:45:19,579 - src.lstm_model - INFO - 构建LSTM模型, 输入形状: (30, 1)
+2026-06-15 16:45:21,171 - src.lstm_model - INFO - LSTM模型构建完成
+2026-06-15 16:45:21,172 - src.lstm_model - INFO - 开始训练LSTM模型
+2026-06-15 16:47:09,889 - src.lstm_model - INFO - LSTM模型训练完成
+2026-06-15 16:47:09,889 - src.residual_extractor - INFO - 分析残差统计特征
+2026-06-15 16:47:09,895 - src.residual_extractor - INFO - 残差分析完成: 均值=0.1810, 标准差=4.8923
+2026-06-15 16:47:09,896 - __main__ - INFO - 阶段9: LSTM训练可视化
+2026-06-15 16:47:11,211 - __main__ - INFO - 阶段10: 样本内预测
+2026-06-15 16:47:11,213 - src.hybrid_model - INFO - 混合模型样本内预测
+2026-06-15 16:47:11,213 - src.sarima_model - INFO - 生成预测: start=0, end=708
+2026-06-15 16:47:11,214 - src.residual_extractor - INFO - 提取残差序列
+2026-06-15 16:47:11,216 - src.residual_extractor - INFO - 残差提取完成, 残差均值: 0.1810, 标准差: 4.8923
+2026-06-15 16:47:11,216 - src.residual_extractor - INFO - 准备LSTM输入数据, 窗口大小: 30
+2026-06-15 16:47:11,217 - src.residual_extractor - INFO - LSTM输入数据准备完成, X形状: (679, 30, 1), y形状: (679,)
+2026-06-15 16:47:11,218 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (679, 30, 1)
+2026-06-15 16:47:14,107 - __main__ - INFO - 阶段11: 模型评估
+2026-06-15 16:47:14,122 - __main__ - INFO - 阶段12: 预测结果可视化
+2026-06-15 16:47:14,916 - __main__ - INFO - 阶段13: 未来预测
+2026-06-15 16:47:14,916 - src.hybrid_model - INFO - 混合模型预测, 预测天数: 30
+2026-06-15 16:47:14,916 - src.sarima_model - INFO - 生成未来30天预测(含置信区间)
+2026-06-15 16:47:14,920 - src.residual_extractor - INFO - 准备LSTM输入数据, 窗口大小: 30
+2026-06-15 16:47:14,920 - src.residual_extractor - INFO - LSTM输入数据准备完成, X形状: (679, 30, 1), y形状: (679,)
+2026-06-15 16:47:14,921 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 16:47:14,988 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 16:47:15,051 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 16:47:15,112 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 16:47:15,169 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 16:47:15,234 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 16:47:15,292 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 16:47:15,364 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 16:47:15,436 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 16:47:15,508 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 16:47:15,606 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 16:47:15,680 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 16:47:15,763 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 16:47:15,847 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 16:47:15,926 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 16:47:16,028 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 16:47:16,086 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 16:47:16,153 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 16:47:16,213 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 16:47:16,283 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 16:47:16,351 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 16:47:16,420 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 16:47:16,493 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 16:47:16,554 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 16:47:16,665 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 16:47:16,769 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 16:47:16,861 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 16:47:16,950 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 16:47:17,050 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 16:47:17,156 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 16:47:18,651 - matplotlib.category - INFO - Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+2026-06-15 16:47:18,652 - matplotlib.category - INFO - Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+2026-06-15 16:47:18,661 - matplotlib.category - INFO - Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+2026-06-15 16:47:18,663 - matplotlib.category - INFO - Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+2026-06-15 16:47:18,679 - matplotlib.category - INFO - Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+2026-06-15 16:47:18,680 - matplotlib.category - INFO - Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+2026-06-15 16:47:20,196 - __main__ - INFO - 阶段14: 保存模型
+2026-06-15 16:47:20,196 - src.hybrid_model - INFO - 保存混合模型组件
+2026-06-15 16:47:20,258 - src.sarima_model - INFO - SARIMA模型已保存到: outputs/models/sarima_model.pkl
+2026-06-15 16:47:20,350 - src.lstm_model - INFO - LSTM模型已保存到: outputs/models/lstm_model.h5
+2026-06-15 16:47:20,350 - src.hybrid_model - INFO - 混合模型组件保存完成
+2026-06-15 16:47:20,350 - __main__ - INFO - 阶段15: 保存预测结果
+2026-06-15 16:47:20,357 - __main__ - INFO - 阶段16: 生成实验报告
+2026-06-15 16:47:20,400 - __main__ - INFO - ============================================================
+2026-06-15 16:47:20,400 - __main__ - INFO - 预测系统运行完成！
+2026-06-15 16:47:20,400 - __main__ - INFO - ============================================================
+2026-06-15 17:10:33,362 - __main__ - INFO - ============================================================
+2026-06-15 17:10:33,362 - __main__ - INFO - 股票收盘价预测系统 - SARIMA + LSTM混合模型
+2026-06-15 17:10:33,362 - __main__ - INFO - ============================================================
+2026-06-15 17:10:33,362 - __main__ - INFO - 预测天数: 30
+2026-06-15 17:10:33,362 - __main__ - INFO - 阶段1: 数据加载
+2026-06-15 17:10:33,368 - src.data_loader - INFO - 从 data/raw/天承科技_raw.csv 加载数据, 共 709 条记录
+2026-06-15 17:10:33,368 - __main__ - INFO - 成功加载本地数据
+2026-06-15 17:10:33,368 - __main__ - INFO - 阶段2: 数据质量检查
+2026-06-15 17:10:33,368 - src.preprocess - INFO - 开始数据质量检查
+2026-06-15 17:10:33,371 - src.preprocess - INFO - 数据质量检查完成: 缺失值={'date': 0, 'close': 0}, 异常值=29, 重复值=0
+2026-06-15 17:10:33,371 - __main__ - INFO - 阶段3: 数据预处理
+2026-06-15 17:10:33,371 - src.preprocess - INFO - 开始数据预处理
+2026-06-15 17:10:33,371 - src.preprocess - INFO - 去除重复值
+2026-06-15 17:10:33,372 - src.preprocess - INFO - 去除重复值完成, 移除 0 条重复记录
+2026-06-15 17:10:33,372 - src.preprocess - INFO - 处理缺失值, 方法: interpolate
+2026-06-15 17:10:33,372 - src.preprocess - INFO - 缺失值处理完成, 剩余记录数: 709
+2026-06-15 17:10:33,372 - src.preprocess - INFO - 处理异常值, 方法: cap
+2026-06-15 17:10:33,374 - src.preprocess - INFO - 异常值处理完成
+2026-06-15 17:10:33,374 - src.preprocess - INFO - 计算滚动统计量, 窗口大小: 30
+2026-06-15 17:10:33,375 - src.preprocess - INFO - 滚动统计量计算完成
+2026-06-15 17:10:33,375 - src.preprocess - INFO - 数据预处理完成
+2026-06-15 17:10:33,381 - src.data_loader - INFO - 处理后数据已保存到: data/processed/processed_data.csv
+2026-06-15 17:10:33,381 - __main__ - INFO - 阶段4: 统计分析
+2026-06-15 17:10:33,381 - src.statistics_analysis - INFO - 开始统计分析
+2026-06-15 17:10:33,382 - src.statistics_analysis - INFO - 执行ADF平稳性检验
+2026-06-15 17:10:33,406 - src.statistics_analysis - INFO - ADF检验结果: Test Statistic=-1.5378, p-value=0.5148, 是否平稳=False
+2026-06-15 17:10:33,406 - src.statistics_analysis - INFO - 计算ACF, 滞后阶数: 40
+2026-06-15 17:10:33,406 - src.statistics_analysis - INFO - 计算PACF, 滞后阶数: 40
+2026-06-15 17:10:33,516 - src.statistics_analysis - INFO - 推荐AR阶数范围: p ∈ [1, 2]
+2026-06-15 17:10:33,516 - src.statistics_analysis - INFO - 推荐MA阶数范围: q ∈ [1, 5]
+2026-06-15 17:10:33,516 - src.statistics_analysis - INFO - 自动确定差分阶数d
+2026-06-15 17:10:33,516 - src.statistics_analysis - INFO - 执行ADF平稳性检验
+2026-06-15 17:10:33,532 - src.statistics_analysis - INFO - ADF检验结果: Test Statistic=-1.5378, p-value=0.5148, 是否平稳=False
+2026-06-15 17:10:33,532 - src.statistics_analysis - INFO - 进行1阶差分
+2026-06-15 17:10:33,533 - src.statistics_analysis - INFO - 1阶差分完成
+2026-06-15 17:10:33,533 - src.statistics_analysis - INFO - 执行ADF平稳性检验
+2026-06-15 17:10:33,553 - src.statistics_analysis - INFO - ADF检验结果: Test Statistic=-25.6730, p-value=0.0000, 是否平稳=True
+2026-06-15 17:10:33,553 - src.statistics_analysis - INFO - 1阶差分后序列平稳, d=1
+2026-06-15 17:10:33,553 - src.statistics_analysis - INFO - 进行1阶差分
+2026-06-15 17:10:33,553 - src.statistics_analysis - INFO - 1阶差分完成
+2026-06-15 17:10:33,553 - src.statistics_analysis - INFO - 进行2阶差分
+2026-06-15 17:10:33,553 - src.statistics_analysis - INFO - 2阶差分完成
+2026-06-15 17:10:33,553 - src.statistics_analysis - INFO - 执行ADF平稳性检验
+2026-06-15 17:10:33,569 - src.statistics_analysis - INFO - ADF检验结果: Test Statistic=-25.6730, p-value=0.0000, 是否平稳=True
+2026-06-15 17:10:33,569 - src.statistics_analysis - INFO - 执行ADF平稳性检验
+2026-06-15 17:10:33,589 - src.statistics_analysis - INFO - ADF检验结果: Test Statistic=-10.4671, p-value=0.0000, 是否平稳=True
+2026-06-15 17:10:33,589 - src.statistics_analysis - INFO - 统计分析完成
+2026-06-15 17:10:33,589 - __main__ - INFO - 阶段5: 可视化数据分析
+2026-06-15 17:10:37,360 - __main__ - INFO - 阶段6: 训练SARIMA模型
+2026-06-15 17:10:37,360 - src.sarima_model - INFO - 开始训练SARIMA模型
+2026-06-15 17:10:37,360 - src.sarima_model - INFO - 开始SARIMA参数网格搜索
+2026-06-15 17:10:37,360 - src.sarima_model - INFO - 总迭代次数: 72
+2026-06-15 17:10:37,378 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 0), seasonal_order=(0, 0, 0, 7), AIC=8181.65
+2026-06-15 17:10:37,518 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 0), seasonal_order=(0, 0, 1, 7), AIC=7255.84
+2026-06-15 17:10:37,561 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 0), seasonal_order=(1, 0, 0, 7), AIC=5154.49
+2026-06-15 17:10:37,631 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 0), seasonal_order=(1, 0, 1, 7), AIC=5143.87
+2026-06-15 17:10:38,153 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 1), seasonal_order=(1, 0, 0, 7), AIC=4641.89
+2026-06-15 17:10:38,482 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 1), seasonal_order=(1, 0, 1, 7), AIC=4627.65
+2026-06-15 17:10:39,051 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 2), seasonal_order=(1, 0, 0, 7), AIC=4436.39
+2026-06-15 17:10:39,497 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 2), seasonal_order=(1, 0, 1, 7), AIC=4388.33
+2026-06-15 17:10:39,512 - src.sarima_model - INFO - 找到更优参数: order=(0, 1, 0), seasonal_order=(0, 0, 0, 7), AIC=3839.10
+2026-06-15 17:10:39,536 - src.sarima_model - INFO - 找到更优参数: order=(0, 1, 0), seasonal_order=(0, 0, 1, 7), AIC=3797.14
+2026-06-15 17:10:39,643 - src.sarima_model - INFO - 找到更优参数: order=(0, 1, 1), seasonal_order=(0, 0, 1, 7), AIC=3791.40
+2026-06-15 17:10:39,808 - src.sarima_model - INFO - 找到更优参数: order=(0, 1, 2), seasonal_order=(0, 0, 1, 7), AIC=3787.11
+2026-06-15 17:10:46,172 - src.sarima_model - INFO - 网格搜索完成, 最优参数: order=(0, 1, 2), seasonal_order=(0, 0, 1, 7), AIC=3787.11
+2026-06-15 17:10:46,175 - src.sarima_model - INFO - 使用参数训练模型: order=(0, 1, 2), seasonal_order=(0, 0, 1, 7)
+2026-06-15 17:10:46,233 - src.sarima_model - INFO - SARIMA模型训练完成, AIC=3787.11, BIC=3805.31
+2026-06-15 17:10:46,233 - __main__ - INFO - 阶段7: SARIMA诊断
+2026-06-15 17:10:47,077 - __main__ - INFO - 阶段8: 训练LSTM模型学习残差
+2026-06-15 17:10:47,077 - src.hybrid_model - INFO - 训练混合模型
+2026-06-15 17:10:47,078 - src.lstm_model - INFO - 已加载调优参数: {'num_layers': 2, 'layer_units': 256, 'dropout_rate': 0.4, 'learning_rate': 0.006852615233677144, 'optimizer': 'adam', 'use_gru': False, 'batch_size': 16}
+2026-06-15 17:10:47,078 - src.sarima_model - INFO - 开始训练SARIMA模型
+2026-06-15 17:10:47,078 - src.sarima_model - INFO - 开始SARIMA参数网格搜索
+2026-06-15 17:10:47,078 - src.sarima_model - INFO - 总迭代次数: 72
+2026-06-15 17:10:47,084 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 0), seasonal_order=(0, 0, 0, 7), AIC=8181.65
+2026-06-15 17:10:47,183 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 0), seasonal_order=(0, 0, 1, 7), AIC=7255.84
+2026-06-15 17:10:47,212 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 0), seasonal_order=(1, 0, 0, 7), AIC=5154.49
+2026-06-15 17:10:47,282 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 0), seasonal_order=(1, 0, 1, 7), AIC=5143.87
+2026-06-15 17:10:47,758 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 1), seasonal_order=(1, 0, 0, 7), AIC=4641.89
+2026-06-15 17:10:48,130 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 1), seasonal_order=(1, 0, 1, 7), AIC=4627.65
+2026-06-15 17:10:48,686 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 2), seasonal_order=(1, 0, 0, 7), AIC=4436.39
+2026-06-15 17:10:49,132 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 2), seasonal_order=(1, 0, 1, 7), AIC=4388.33
+2026-06-15 17:10:49,143 - src.sarima_model - INFO - 找到更优参数: order=(0, 1, 0), seasonal_order=(0, 0, 0, 7), AIC=3839.10
+2026-06-15 17:10:49,166 - src.sarima_model - INFO - 找到更优参数: order=(0, 1, 0), seasonal_order=(0, 0, 1, 7), AIC=3797.14
+2026-06-15 17:10:49,282 - src.sarima_model - INFO - 找到更优参数: order=(0, 1, 1), seasonal_order=(0, 0, 1, 7), AIC=3791.40
+2026-06-15 17:10:49,449 - src.sarima_model - INFO - 找到更优参数: order=(0, 1, 2), seasonal_order=(0, 0, 1, 7), AIC=3787.11
+2026-06-15 17:10:55,438 - src.sarima_model - INFO - 网格搜索完成, 最优参数: order=(0, 1, 2), seasonal_order=(0, 0, 1, 7), AIC=3787.11
+2026-06-15 17:10:55,440 - src.sarima_model - INFO - 使用参数训练模型: order=(0, 1, 2), seasonal_order=(0, 0, 1, 7)
+2026-06-15 17:10:55,485 - src.sarima_model - INFO - SARIMA模型训练完成, AIC=3787.11, BIC=3805.31
+2026-06-15 17:10:55,485 - src.sarima_model - INFO - 生成预测: start=0, end=708
+2026-06-15 17:10:55,485 - src.residual_extractor - INFO - 提取残差序列
+2026-06-15 17:10:55,485 - src.residual_extractor - INFO - 残差提取完成, 残差均值: 0.1810, 标准差: 4.8923
+2026-06-15 17:10:55,486 - src.residual_extractor - INFO - 准备LSTM输入数据, 窗口大小: 30
+2026-06-15 17:10:55,486 - src.residual_extractor - INFO - LSTM输入数据准备完成, X形状: (679, 30, 1), y形状: (679,)
+2026-06-15 17:10:55,486 - src.lstm_model - INFO - 构建LSTM模型, 输入形状: (30, 1)
+2026-06-15 17:10:55,801 - src.lstm_model - INFO - LSTM模型构建完成
+2026-06-15 17:10:55,801 - src.lstm_model - INFO - 开始训练LSTM模型
+2026-06-15 17:11:22,271 - src.lstm_model - INFO - LSTM模型训练完成
+2026-06-15 17:11:22,271 - src.residual_extractor - INFO - 分析残差统计特征
+2026-06-15 17:11:22,278 - src.residual_extractor - INFO - 残差分析完成: 均值=0.1810, 标准差=4.8923
+2026-06-15 17:11:22,278 - __main__ - INFO - 阶段9: LSTM训练可视化
+2026-06-15 17:11:40,017 - __main__ - INFO - 阶段10: 样本内预测
+2026-06-15 17:11:40,017 - src.hybrid_model - INFO - 混合模型样本内预测
+2026-06-15 17:11:40,019 - src.sarima_model - INFO - 生成预测: start=0, end=708
+2026-06-15 17:11:40,021 - src.residual_extractor - INFO - 提取残差序列
+2026-06-15 17:11:40,023 - src.residual_extractor - INFO - 残差提取完成, 残差均值: 0.1810, 标准差: 4.8923
+2026-06-15 17:11:40,023 - src.residual_extractor - INFO - 准备LSTM输入数据, 窗口大小: 30
+2026-06-15 17:11:40,024 - src.residual_extractor - INFO - LSTM输入数据准备完成, X形状: (679, 30, 1), y形状: (679,)
+2026-06-15 17:11:40,024 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (679, 30, 1)
+2026-06-15 17:11:44,812 - __main__ - INFO - 阶段11: 模型评估
+2026-06-15 17:11:44,850 - __main__ - INFO - 阶段12: 预测结果可视化
+2026-06-15 17:11:46,653 - __main__ - INFO - 阶段13: 未来预测
+2026-06-15 17:11:46,653 - src.hybrid_model - INFO - 混合模型预测, 预测天数: 30
+2026-06-15 17:11:46,653 - src.sarima_model - INFO - 生成未来30天预测(含置信区间)
+2026-06-15 17:11:46,661 - src.residual_extractor - INFO - 准备LSTM输入数据, 窗口大小: 30
+2026-06-15 17:11:46,663 - src.residual_extractor - INFO - LSTM输入数据准备完成, X形状: (679, 30, 1), y形状: (679,)
+2026-06-15 17:11:46,663 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 17:11:46,827 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 17:11:47,004 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 17:11:47,146 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 17:11:47,311 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 17:11:47,481 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 17:11:47,657 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 17:11:47,818 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 17:11:47,989 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 17:11:48,159 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 17:11:48,312 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 17:11:48,518 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 17:11:48,664 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 17:11:48,822 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 17:11:48,971 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 17:11:49,145 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 17:11:49,325 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 17:11:49,542 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 17:11:49,693 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 17:11:49,841 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 17:11:50,012 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 17:11:50,207 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 17:11:50,357 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 17:11:50,521 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 17:11:50,671 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 17:11:50,805 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 17:11:50,963 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 17:11:51,092 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 17:11:51,283 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 17:11:51,454 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 17:11:53,416 - matplotlib.category - INFO - Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+2026-06-15 17:11:53,417 - matplotlib.category - INFO - Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+2026-06-15 17:11:53,428 - matplotlib.category - INFO - Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+2026-06-15 17:11:53,429 - matplotlib.category - INFO - Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+2026-06-15 17:11:53,455 - matplotlib.category - INFO - Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+2026-06-15 17:11:53,457 - matplotlib.category - INFO - Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+2026-06-15 17:11:55,423 - __main__ - INFO - 阶段14: 保存模型
+2026-06-15 17:11:55,423 - src.hybrid_model - INFO - 保存混合模型组件
+2026-06-15 17:11:55,515 - src.sarima_model - INFO - SARIMA模型已保存到: outputs/models/sarima_model.pkl
+2026-06-15 17:11:55,640 - src.lstm_model - INFO - LSTM模型已保存到: outputs/models/lstm_model.h5
+2026-06-15 17:11:55,640 - src.hybrid_model - INFO - 混合模型组件保存完成
+2026-06-15 17:11:55,640 - __main__ - INFO - 阶段15: 保存预测结果
+2026-06-15 17:11:55,649 - __main__ - INFO - 阶段16: 生成实验报告
+2026-06-15 17:11:55,695 - __main__ - INFO - ============================================================
+2026-06-15 17:11:55,695 - __main__ - INFO - 预测系统运行完成！
+2026-06-15 17:11:55,695 - __main__ - INFO - ============================================================
+2026-06-15 17:15:39,498 - __main__ - INFO - ============================================================
+2026-06-15 17:15:39,499 - __main__ - INFO - 股票收盘价预测系统 - SARIMA + LSTM混合模型
+2026-06-15 17:15:39,499 - __main__ - INFO - ============================================================
+2026-06-15 17:15:39,499 - __main__ - INFO - 预测天数: 30
+2026-06-15 17:15:39,500 - __main__ - INFO - 阶段1: 数据加载
+2026-06-15 17:15:39,518 - src.data_loader - INFO - 从 data/raw/天承科技_raw.csv 加载数据, 共 709 条记录
+2026-06-15 17:15:39,518 - __main__ - INFO - 成功加载本地数据
+2026-06-15 17:15:39,518 - __main__ - INFO - 阶段2: 数据质量检查
+2026-06-15 17:15:39,519 - src.preprocess - INFO - 开始数据质量检查
+2026-06-15 17:15:39,530 - src.preprocess - INFO - 数据质量检查完成: 缺失值={'date': 0, 'close': 0}, 异常值=29, 重复值=0
+2026-06-15 17:15:39,530 - __main__ - INFO - 阶段3: 数据预处理
+2026-06-15 17:15:39,531 - src.preprocess - INFO - 开始数据预处理
+2026-06-15 17:15:39,531 - src.preprocess - INFO - 去除重复值
+2026-06-15 17:15:39,532 - src.preprocess - INFO - 去除重复值完成, 移除 0 条重复记录
+2026-06-15 17:15:39,534 - src.preprocess - INFO - 处理缺失值, 方法: interpolate
+2026-06-15 17:15:39,536 - src.preprocess - INFO - 缺失值处理完成, 剩余记录数: 709
+2026-06-15 17:15:39,536 - src.preprocess - INFO - 处理异常值, 方法: cap
+2026-06-15 17:15:39,540 - src.preprocess - INFO - 异常值处理完成
+2026-06-15 17:15:39,540 - src.preprocess - INFO - 计算滚动统计量, 窗口大小: 30
+2026-06-15 17:15:39,544 - src.preprocess - INFO - 滚动统计量计算完成
+2026-06-15 17:15:39,544 - src.preprocess - INFO - 数据预处理完成
+2026-06-15 17:15:39,562 - src.data_loader - INFO - 处理后数据已保存到: data/processed/processed_data.csv
+2026-06-15 17:15:39,562 - __main__ - INFO - 阶段4: 统计分析
+2026-06-15 17:15:39,562 - src.statistics_analysis - INFO - 开始统计分析
+2026-06-15 17:15:39,565 - src.statistics_analysis - INFO - 执行ADF平稳性检验
+2026-06-15 17:15:39,612 - src.statistics_analysis - INFO - ADF检验结果: Test Statistic=-1.5378, p-value=0.5148, 是否平稳=False
+2026-06-15 17:15:39,612 - src.statistics_analysis - INFO - 计算ACF, 滞后阶数: 40
+2026-06-15 17:15:39,613 - src.statistics_analysis - INFO - 计算PACF, 滞后阶数: 40
+2026-06-15 17:15:40,007 - src.statistics_analysis - INFO - 推荐AR阶数范围: p ∈ [1, 2]
+2026-06-15 17:15:40,007 - src.statistics_analysis - INFO - 推荐MA阶数范围: q ∈ [1, 5]
+2026-06-15 17:15:40,007 - src.statistics_analysis - INFO - 自动确定差分阶数d
+2026-06-15 17:15:40,008 - src.statistics_analysis - INFO - 执行ADF平稳性检验
+2026-06-15 17:15:40,050 - src.statistics_analysis - INFO - ADF检验结果: Test Statistic=-1.5378, p-value=0.5148, 是否平稳=False
+2026-06-15 17:15:40,050 - src.statistics_analysis - INFO - 进行1阶差分
+2026-06-15 17:15:40,052 - src.statistics_analysis - INFO - 1阶差分完成
+2026-06-15 17:15:40,052 - src.statistics_analysis - INFO - 执行ADF平稳性检验
+2026-06-15 17:15:40,094 - src.statistics_analysis - INFO - ADF检验结果: Test Statistic=-25.6730, p-value=0.0000, 是否平稳=True
+2026-06-15 17:15:40,094 - src.statistics_analysis - INFO - 1阶差分后序列平稳, d=1
+2026-06-15 17:15:40,094 - src.statistics_analysis - INFO - 进行1阶差分
+2026-06-15 17:15:40,095 - src.statistics_analysis - INFO - 1阶差分完成
+2026-06-15 17:15:40,095 - src.statistics_analysis - INFO - 进行2阶差分
+2026-06-15 17:15:40,096 - src.statistics_analysis - INFO - 2阶差分完成
+2026-06-15 17:15:40,096 - src.statistics_analysis - INFO - 执行ADF平稳性检验
+2026-06-15 17:15:40,131 - src.statistics_analysis - INFO - ADF检验结果: Test Statistic=-25.6730, p-value=0.0000, 是否平稳=True
+2026-06-15 17:15:40,131 - src.statistics_analysis - INFO - 执行ADF平稳性检验
+2026-06-15 17:15:40,183 - src.statistics_analysis - INFO - ADF检验结果: Test Statistic=-10.4671, p-value=0.0000, 是否平稳=True
+2026-06-15 17:15:40,183 - src.statistics_analysis - INFO - 统计分析完成
+2026-06-15 17:15:40,184 - __main__ - INFO - 阶段5: 可视化数据分析
+2026-06-15 17:15:54,356 - __main__ - INFO - 阶段6: 训练SARIMA模型
+2026-06-15 17:15:54,356 - src.sarima_model - INFO - 开始训练SARIMA模型
+2026-06-15 17:15:54,357 - src.sarima_model - INFO - 开始SARIMA参数网格搜索
+2026-06-15 17:15:54,357 - src.sarima_model - INFO - 总迭代次数: 72
+2026-06-15 17:15:54,393 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 0), seasonal_order=(0, 0, 0, 7), AIC=8181.65
+2026-06-15 17:15:55,109 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 0), seasonal_order=(0, 0, 1, 7), AIC=7255.84
+2026-06-15 17:15:55,264 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 0), seasonal_order=(1, 0, 0, 7), AIC=5154.49
+2026-06-15 17:15:55,628 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 0), seasonal_order=(1, 0, 1, 7), AIC=5143.87
+2026-06-15 17:15:57,575 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 1), seasonal_order=(1, 0, 0, 7), AIC=4641.89
+2026-06-15 17:15:59,257 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 1), seasonal_order=(1, 0, 1, 7), AIC=4627.65
+2026-06-15 17:16:01,665 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 2), seasonal_order=(1, 0, 0, 7), AIC=4436.39
+2026-06-15 17:16:03,805 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 2), seasonal_order=(1, 0, 1, 7), AIC=4388.33
+2026-06-15 17:16:03,846 - src.sarima_model - INFO - 找到更优参数: order=(0, 1, 0), seasonal_order=(0, 0, 0, 7), AIC=3839.10
+2026-06-15 17:16:03,965 - src.sarima_model - INFO - 找到更优参数: order=(0, 1, 0), seasonal_order=(0, 0, 1, 7), AIC=3797.14
+2026-06-15 17:16:04,544 - src.sarima_model - INFO - 找到更优参数: order=(0, 1, 1), seasonal_order=(0, 0, 1, 7), AIC=3791.40
+2026-06-15 17:16:05,375 - src.sarima_model - INFO - 找到更优参数: order=(0, 1, 2), seasonal_order=(0, 0, 1, 7), AIC=3787.11
+2026-06-15 17:16:35,995 - src.sarima_model - INFO - 网格搜索完成, 最优参数: order=(0, 1, 2), seasonal_order=(0, 0, 1, 7), AIC=3787.11
+2026-06-15 17:16:36,001 - src.sarima_model - INFO - 使用参数训练模型: order=(0, 1, 2), seasonal_order=(0, 0, 1, 7)
+2026-06-15 17:16:36,195 - src.sarima_model - INFO - SARIMA模型训练完成, AIC=3787.11, BIC=3805.31
+2026-06-15 17:16:36,195 - __main__ - INFO - 阶段7: SARIMA诊断
+2026-06-15 17:16:39,725 - __main__ - INFO - 阶段8: 训练LSTM模型学习残差
+2026-06-15 17:16:39,725 - src.hybrid_model - INFO - 训练混合模型
+2026-06-15 17:16:39,730 - src.lstm_model - INFO - 已加载调优参数: {'num_layers': 2, 'layer_units': 256, 'dropout_rate': 0.4, 'learning_rate': 0.006852615233677144, 'optimizer': 'adam', 'use_gru': False, 'batch_size': 16}
+2026-06-15 17:16:39,730 - src.sarima_model - INFO - 开始训练SARIMA模型
+2026-06-15 17:16:39,730 - src.sarima_model - INFO - 开始SARIMA参数网格搜索
+2026-06-15 17:16:39,730 - src.sarima_model - INFO - 总迭代次数: 72
+2026-06-15 17:16:39,761 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 0), seasonal_order=(0, 0, 0, 7), AIC=8181.65
+2026-06-15 17:16:40,109 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 0), seasonal_order=(0, 0, 1, 7), AIC=7255.84
+2026-06-15 17:16:40,240 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 0), seasonal_order=(1, 0, 0, 7), AIC=5154.49
+2026-06-15 17:16:40,485 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 0), seasonal_order=(1, 0, 1, 7), AIC=5143.87
+2026-06-15 17:16:42,591 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 1), seasonal_order=(1, 0, 0, 7), AIC=4641.89
+2026-06-15 17:16:44,066 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 1), seasonal_order=(1, 0, 1, 7), AIC=4627.65
+2026-06-15 17:16:46,541 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 2), seasonal_order=(1, 0, 0, 7), AIC=4436.39
+2026-06-15 17:16:48,294 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 2), seasonal_order=(1, 0, 1, 7), AIC=4388.33
+2026-06-15 17:16:48,341 - src.sarima_model - INFO - 找到更优参数: order=(0, 1, 0), seasonal_order=(0, 0, 0, 7), AIC=3839.10
+2026-06-15 17:16:48,445 - src.sarima_model - INFO - 找到更优参数: order=(0, 1, 0), seasonal_order=(0, 0, 1, 7), AIC=3797.14
+2026-06-15 17:16:48,957 - src.sarima_model - INFO - 找到更优参数: order=(0, 1, 1), seasonal_order=(0, 0, 1, 7), AIC=3791.40
+2026-06-15 17:16:49,598 - src.sarima_model - INFO - 找到更优参数: order=(0, 1, 2), seasonal_order=(0, 0, 1, 7), AIC=3787.11
+2026-06-15 17:17:16,551 - src.sarima_model - INFO - 网格搜索完成, 最优参数: order=(0, 1, 2), seasonal_order=(0, 0, 1, 7), AIC=3787.11
+2026-06-15 17:17:16,558 - src.sarima_model - INFO - 使用参数训练模型: order=(0, 1, 2), seasonal_order=(0, 0, 1, 7)
+2026-06-15 17:17:16,833 - src.sarima_model - INFO - SARIMA模型训练完成, AIC=3787.11, BIC=3805.31
+2026-06-15 17:17:16,834 - src.sarima_model - INFO - 生成预测: start=0, end=708
+2026-06-15 17:17:16,837 - src.residual_extractor - INFO - 提取残差序列
+2026-06-15 17:17:16,838 - src.residual_extractor - INFO - 残差提取完成, 残差均值: 0.1810, 标准差: 4.8923
+2026-06-15 17:17:16,839 - src.residual_extractor - INFO - 准备LSTM输入数据, 窗口大小: 30
+2026-06-15 17:17:16,840 - src.residual_extractor - INFO - LSTM输入数据准备完成, X形状: (679, 30, 1), y形状: (679,)
+2026-06-15 17:17:16,840 - src.lstm_model - INFO - 构建LSTM模型, 输入形状: (30, 1)
+2026-06-15 17:17:18,348 - src.lstm_model - INFO - LSTM模型构建完成
+2026-06-15 17:17:18,348 - src.lstm_model - INFO - 开始训练LSTM模型
+2026-06-15 17:18:28,616 - src.lstm_model - INFO - LSTM模型训练完成
+2026-06-15 17:18:28,616 - src.residual_extractor - INFO - 分析残差统计特征
+2026-06-15 17:18:28,617 - src.residual_extractor - INFO - 残差分析完成: 均值=0.1810, 标准差=4.8923
+2026-06-15 17:18:28,617 - __main__ - INFO - 阶段9: LSTM训练可视化
+2026-06-15 17:18:29,060 - __main__ - INFO - 阶段10: 样本内预测
+2026-06-15 17:18:29,060 - src.hybrid_model - INFO - 混合模型样本内预测
+2026-06-15 17:18:29,060 - src.sarima_model - INFO - 生成预测: start=0, end=708
+2026-06-15 17:18:29,061 - src.residual_extractor - INFO - 提取残差序列
+2026-06-15 17:18:29,061 - src.residual_extractor - INFO - 残差提取完成, 残差均值: 0.1810, 标准差: 4.8923
+2026-06-15 17:18:29,061 - src.residual_extractor - INFO - 准备LSTM输入数据, 窗口大小: 30
+2026-06-15 17:18:29,061 - src.residual_extractor - INFO - LSTM输入数据准备完成, X形状: (679, 30, 1), y形状: (679,)
+2026-06-15 17:18:29,061 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (679, 30, 1)
+2026-06-15 17:18:30,488 - __main__ - INFO - 阶段11: 模型评估
+2026-06-15 17:18:30,497 - __main__ - INFO - 阶段12: 预测结果可视化
+2026-06-15 17:18:30,913 - __main__ - INFO - 阶段13: 未来预测
+2026-06-15 17:18:30,913 - src.hybrid_model - INFO - 混合模型预测, 预测天数: 30
+2026-06-15 17:18:30,913 - src.sarima_model - INFO - 生成未来30天预测(含置信区间)
+2026-06-15 17:18:30,915 - src.residual_extractor - INFO - 准备LSTM输入数据, 窗口大小: 30
+2026-06-15 17:18:30,916 - src.residual_extractor - INFO - LSTM输入数据准备完成, X形状: (679, 30, 1), y形状: (679,)
+2026-06-15 17:18:30,917 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 17:18:30,954 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 17:18:30,997 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 17:18:31,033 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 17:18:31,068 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 17:18:31,106 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 17:18:31,143 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 17:18:31,188 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 17:18:31,239 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 17:18:31,285 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 17:18:31,339 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 17:18:31,382 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 17:18:31,425 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 17:18:31,462 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 17:18:31,505 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 17:18:31,541 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 17:18:31,580 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 17:18:31,617 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 17:18:31,673 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 17:18:31,726 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 17:18:31,775 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 17:18:31,816 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 17:18:31,862 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 17:18:31,898 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 17:18:31,941 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 17:18:31,979 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 17:18:32,015 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 17:18:32,050 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 17:18:32,092 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 17:18:32,133 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 17:18:32,609 - matplotlib.category - INFO - Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+2026-06-15 17:18:32,609 - matplotlib.category - INFO - Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+2026-06-15 17:18:32,613 - matplotlib.category - INFO - Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+2026-06-15 17:18:32,614 - matplotlib.category - INFO - Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+2026-06-15 17:18:32,618 - matplotlib.category - INFO - Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+2026-06-15 17:18:32,619 - matplotlib.category - INFO - Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+2026-06-15 17:18:33,098 - __main__ - INFO - 阶段14: 保存模型
+2026-06-15 17:18:33,098 - src.hybrid_model - INFO - 保存混合模型组件
+2026-06-15 17:18:33,124 - src.sarima_model - INFO - SARIMA模型已保存到: outputs/models/sarima_model.pkl
+2026-06-15 17:18:33,163 - src.lstm_model - INFO - LSTM模型已保存到: outputs/models/lstm_model.h5
+2026-06-15 17:18:33,163 - src.hybrid_model - INFO - 混合模型组件保存完成
+2026-06-15 17:18:33,163 - __main__ - INFO - 阶段15: 保存预测结果
+2026-06-15 17:18:33,166 - __main__ - INFO - 阶段16: 生成实验报告
+2026-06-15 17:18:33,175 - __main__ - INFO - ============================================================
+2026-06-15 17:18:33,175 - __main__ - INFO - 预测系统运行完成！
+2026-06-15 17:18:33,175 - __main__ - INFO - ============================================================
+2026-06-15 17:45:25,092 - __main__ - INFO - ============================================================
+2026-06-15 17:45:25,092 - __main__ - INFO - 股票收盘价预测系统 - SARIMA + LSTM混合模型
+2026-06-15 17:45:25,092 - __main__ - INFO - ============================================================
+2026-06-15 17:45:25,092 - __main__ - INFO - 预测天数: 30
+2026-06-15 17:45:25,093 - __main__ - INFO - 阶段1: 数据加载
+2026-06-15 17:45:25,098 - src.data_loader - INFO - 从 data/raw/天承科技_raw.csv 加载数据, 共 709 条记录
+2026-06-15 17:45:25,098 - __main__ - INFO - 成功加载本地数据
+2026-06-15 17:45:25,098 - __main__ - INFO - 阶段2: 数据质量检查
+2026-06-15 17:45:25,098 - src.preprocess - INFO - 开始数据质量检查
+2026-06-15 17:45:25,104 - src.preprocess - INFO - 数据质量检查完成: 缺失值={'date': 0, 'close': 0}, 异常值=29, 重复值=0
+2026-06-15 17:45:25,104 - __main__ - INFO - 阶段3: 数据预处理
+2026-06-15 17:45:25,104 - src.preprocess - INFO - 开始数据预处理
+2026-06-15 17:45:25,104 - src.preprocess - INFO - 去除重复值
+2026-06-15 17:45:25,104 - src.preprocess - INFO - 去除重复值完成, 移除 0 条重复记录
+2026-06-15 17:45:25,104 - src.preprocess - INFO - 处理缺失值, 方法: interpolate
+2026-06-15 17:45:25,105 - src.preprocess - INFO - 缺失值处理完成, 剩余记录数: 709
+2026-06-15 17:45:25,105 - src.preprocess - INFO - 处理异常值, 方法: cap
+2026-06-15 17:45:25,106 - src.preprocess - INFO - 异常值处理完成
+2026-06-15 17:45:25,106 - src.preprocess - INFO - 计算滚动统计量, 窗口大小: 30
+2026-06-15 17:45:25,108 - src.preprocess - INFO - 滚动统计量计算完成
+2026-06-15 17:45:25,108 - src.preprocess - INFO - 数据预处理完成
+2026-06-15 17:45:25,114 - src.data_loader - INFO - 处理后数据已保存到: data/processed/processed_data.csv
+2026-06-15 17:45:25,114 - __main__ - INFO - 阶段4: 统计分析
+2026-06-15 17:45:25,114 - src.statistics_analysis - INFO - 开始统计分析
+2026-06-15 17:45:25,114 - src.statistics_analysis - INFO - 执行ADF平稳性检验
+2026-06-15 17:45:25,141 - src.statistics_analysis - INFO - ADF检验结果: Test Statistic=-1.5378, p-value=0.5148, 是否平稳=False
+2026-06-15 17:45:25,141 - src.statistics_analysis - INFO - 计算ACF, 滞后阶数: 40
+2026-06-15 17:45:25,142 - src.statistics_analysis - INFO - 计算PACF, 滞后阶数: 40
+2026-06-15 17:45:25,274 - src.statistics_analysis - INFO - 推荐AR阶数范围: p ∈ [1, 2]
+2026-06-15 17:45:25,274 - src.statistics_analysis - INFO - 推荐MA阶数范围: q ∈ [1, 5]
+2026-06-15 17:45:25,274 - src.statistics_analysis - INFO - 自动确定差分阶数d
+2026-06-15 17:45:25,275 - src.statistics_analysis - INFO - 执行ADF平稳性检验
+2026-06-15 17:45:25,291 - src.statistics_analysis - INFO - ADF检验结果: Test Statistic=-1.5378, p-value=0.5148, 是否平稳=False
+2026-06-15 17:45:25,292 - src.statistics_analysis - INFO - 进行1阶差分
+2026-06-15 17:45:25,292 - src.statistics_analysis - INFO - 1阶差分完成
+2026-06-15 17:45:25,292 - src.statistics_analysis - INFO - 执行ADF平稳性检验
+2026-06-15 17:45:25,308 - src.statistics_analysis - INFO - ADF检验结果: Test Statistic=-25.6730, p-value=0.0000, 是否平稳=True
+2026-06-15 17:45:25,308 - src.statistics_analysis - INFO - 1阶差分后序列平稳, d=1
+2026-06-15 17:45:25,308 - src.statistics_analysis - INFO - 进行1阶差分
+2026-06-15 17:45:25,308 - src.statistics_analysis - INFO - 1阶差分完成
+2026-06-15 17:45:25,308 - src.statistics_analysis - INFO - 进行2阶差分
+2026-06-15 17:45:25,309 - src.statistics_analysis - INFO - 2阶差分完成
+2026-06-15 17:45:25,309 - src.statistics_analysis - INFO - 执行ADF平稳性检验
+2026-06-15 17:45:25,327 - src.statistics_analysis - INFO - ADF检验结果: Test Statistic=-25.6730, p-value=0.0000, 是否平稳=True
+2026-06-15 17:45:25,329 - src.statistics_analysis - INFO - 执行ADF平稳性检验
+2026-06-15 17:45:25,349 - src.statistics_analysis - INFO - ADF检验结果: Test Statistic=-10.4671, p-value=0.0000, 是否平稳=True
+2026-06-15 17:45:25,349 - src.statistics_analysis - INFO - 统计分析完成
+2026-06-15 17:45:25,349 - __main__ - INFO - 阶段5: 可视化数据分析
+2026-06-15 17:45:29,267 - __main__ - INFO - 阶段6: 训练SARIMA模型
+2026-06-15 17:45:29,267 - src.sarima_model - INFO - 开始训练SARIMA模型
+2026-06-15 17:45:29,267 - src.sarima_model - INFO - 开始SARIMA参数网格搜索
+2026-06-15 17:45:29,267 - src.sarima_model - INFO - 总迭代次数: 72
+2026-06-15 17:45:29,277 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 0), seasonal_order=(0, 0, 0, 7), AIC=8181.65
+2026-06-15 17:45:29,366 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 0), seasonal_order=(0, 0, 1, 7), AIC=7255.84
+2026-06-15 17:45:29,393 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 0), seasonal_order=(1, 0, 0, 7), AIC=5154.49
+2026-06-15 17:45:29,455 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 0), seasonal_order=(1, 0, 1, 7), AIC=5143.87
+2026-06-15 17:45:29,900 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 1), seasonal_order=(1, 0, 0, 7), AIC=4641.89
+2026-06-15 17:45:30,217 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 1), seasonal_order=(1, 0, 1, 7), AIC=4627.65
+2026-06-15 17:45:30,753 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 2), seasonal_order=(1, 0, 0, 7), AIC=4436.39
+2026-06-15 17:45:31,171 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 2), seasonal_order=(1, 0, 1, 7), AIC=4388.33
+2026-06-15 17:45:31,181 - src.sarima_model - INFO - 找到更优参数: order=(0, 1, 0), seasonal_order=(0, 0, 0, 7), AIC=3839.10
+2026-06-15 17:45:31,205 - src.sarima_model - INFO - 找到更优参数: order=(0, 1, 0), seasonal_order=(0, 0, 1, 7), AIC=3797.14
+2026-06-15 17:45:31,324 - src.sarima_model - INFO - 找到更优参数: order=(0, 1, 1), seasonal_order=(0, 0, 1, 7), AIC=3791.40
+2026-06-15 17:45:31,497 - src.sarima_model - INFO - 找到更优参数: order=(0, 1, 2), seasonal_order=(0, 0, 1, 7), AIC=3787.11
+2026-06-15 17:45:37,236 - src.sarima_model - INFO - 网格搜索完成, 最优参数: order=(0, 1, 2), seasonal_order=(0, 0, 1, 7), AIC=3787.11
+2026-06-15 17:45:37,238 - src.sarima_model - INFO - 使用参数训练模型: order=(0, 1, 2), seasonal_order=(0, 0, 1, 7)
+2026-06-15 17:45:37,283 - src.sarima_model - INFO - SARIMA模型训练完成, AIC=3787.11, BIC=3805.31
+2026-06-15 17:45:37,283 - __main__ - INFO - 阶段7: SARIMA诊断
+2026-06-15 17:45:38,124 - __main__ - INFO - 阶段8: 训练LSTM模型学习残差
+2026-06-15 17:45:38,124 - src.hybrid_model - INFO - 训练混合模型
+2026-06-15 17:45:38,125 - src.lstm_model - INFO - 已加载调优参数: {'num_layers': 2, 'layer_units': 256, 'dropout_rate': 0.4, 'learning_rate': 0.006852615233677144, 'optimizer': 'adam', 'use_gru': False, 'batch_size': 16}
+2026-06-15 17:45:38,125 - src.sarima_model - INFO - 开始训练SARIMA模型
+2026-06-15 17:45:38,125 - src.sarima_model - INFO - 开始SARIMA参数网格搜索
+2026-06-15 17:45:38,125 - src.sarima_model - INFO - 总迭代次数: 72
+2026-06-15 17:45:38,132 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 0), seasonal_order=(0, 0, 0, 7), AIC=8181.65
+2026-06-15 17:45:38,222 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 0), seasonal_order=(0, 0, 1, 7), AIC=7255.84
+2026-06-15 17:45:38,252 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 0), seasonal_order=(1, 0, 0, 7), AIC=5154.49
+2026-06-15 17:45:38,307 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 0), seasonal_order=(1, 0, 1, 7), AIC=5143.87
+2026-06-15 17:45:38,722 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 1), seasonal_order=(1, 0, 0, 7), AIC=4641.89
+2026-06-15 17:45:39,036 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 1), seasonal_order=(1, 0, 1, 7), AIC=4627.65
+2026-06-15 17:45:39,583 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 2), seasonal_order=(1, 0, 0, 7), AIC=4436.39
+2026-06-15 17:45:40,005 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 2), seasonal_order=(1, 0, 1, 7), AIC=4388.33
+2026-06-15 17:45:40,015 - src.sarima_model - INFO - 找到更优参数: order=(0, 1, 0), seasonal_order=(0, 0, 0, 7), AIC=3839.10
+2026-06-15 17:45:40,037 - src.sarima_model - INFO - 找到更优参数: order=(0, 1, 0), seasonal_order=(0, 0, 1, 7), AIC=3797.14
+2026-06-15 17:45:40,153 - src.sarima_model - INFO - 找到更优参数: order=(0, 1, 1), seasonal_order=(0, 0, 1, 7), AIC=3791.40
+2026-06-15 17:45:40,324 - src.sarima_model - INFO - 找到更优参数: order=(0, 1, 2), seasonal_order=(0, 0, 1, 7), AIC=3787.11
+2026-06-15 17:45:46,354 - src.sarima_model - INFO - 网格搜索完成, 最优参数: order=(0, 1, 2), seasonal_order=(0, 0, 1, 7), AIC=3787.11
+2026-06-15 17:45:46,355 - src.sarima_model - INFO - 使用参数训练模型: order=(0, 1, 2), seasonal_order=(0, 0, 1, 7)
+2026-06-15 17:45:46,403 - src.sarima_model - INFO - SARIMA模型训练完成, AIC=3787.11, BIC=3805.31
+2026-06-15 17:45:46,403 - src.sarima_model - INFO - 生成预测: start=0, end=708
+2026-06-15 17:45:46,404 - src.residual_extractor - INFO - 提取残差序列
+2026-06-15 17:45:46,404 - src.residual_extractor - INFO - 残差提取完成, 残差均值: 0.1810, 标准差: 4.8923
+2026-06-15 17:45:46,404 - src.residual_extractor - INFO - 准备LSTM输入数据, 窗口大小: 30
+2026-06-15 17:45:46,404 - src.residual_extractor - INFO - LSTM输入数据准备完成, X形状: (679, 30, 1), y形状: (679,)
+2026-06-15 17:45:46,404 - src.lstm_model - INFO - 构建LSTM模型, 输入形状: (30, 1)
+2026-06-15 17:45:46,728 - src.lstm_model - INFO - LSTM模型构建完成
+2026-06-15 17:45:46,728 - src.lstm_model - INFO - 开始训练LSTM模型
+2026-06-15 17:46:40,005 - src.lstm_model - INFO - LSTM模型训练完成
+2026-06-15 17:46:40,005 - src.residual_extractor - INFO - 分析残差统计特征
+2026-06-15 17:46:40,006 - src.residual_extractor - INFO - 残差分析完成: 均值=0.1810, 标准差=4.8923
+2026-06-15 17:46:40,006 - __main__ - INFO - 阶段9: LSTM训练可视化
+2026-06-15 17:46:40,359 - __main__ - INFO - 阶段10: 样本内预测
+2026-06-15 17:46:40,359 - src.hybrid_model - INFO - 混合模型样本内预测
+2026-06-15 17:46:40,359 - src.sarima_model - INFO - 生成预测: start=0, end=708
+2026-06-15 17:46:40,361 - src.residual_extractor - INFO - 提取残差序列
+2026-06-15 17:46:40,361 - src.residual_extractor - INFO - 残差提取完成, 残差均值: 0.1810, 标准差: 4.8923
+2026-06-15 17:46:40,361 - src.residual_extractor - INFO - 准备LSTM输入数据, 窗口大小: 30
+2026-06-15 17:46:40,361 - src.residual_extractor - INFO - LSTM输入数据准备完成, X形状: (679, 30, 1), y形状: (679,)
+2026-06-15 17:46:40,361 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (679, 30, 1)
+2026-06-15 17:46:41,603 - __main__ - INFO - 阶段11: 模型评估
+2026-06-15 17:46:41,610 - __main__ - INFO - 阶段12: 预测结果可视化
+2026-06-15 17:46:42,019 - __main__ - INFO - 阶段13: 未来预测
+2026-06-15 17:46:42,019 - src.hybrid_model - INFO - 混合模型预测, 预测天数: 30
+2026-06-15 17:46:42,019 - src.sarima_model - INFO - 生成未来30天预测(含置信区间)
+2026-06-15 17:46:42,021 - src.residual_extractor - INFO - 准备LSTM输入数据, 窗口大小: 30
+2026-06-15 17:46:42,021 - src.residual_extractor - INFO - LSTM输入数据准备完成, X形状: (679, 30, 1), y形状: (679,)
+2026-06-15 17:46:42,021 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 17:46:42,061 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 17:46:42,111 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 17:46:42,162 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 17:46:42,210 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 17:46:42,245 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 17:46:42,286 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 17:46:42,322 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 17:46:42,363 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 17:46:42,400 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 17:46:42,434 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 17:46:42,469 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 17:46:42,506 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 17:46:42,543 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 17:46:42,580 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 17:46:42,619 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 17:46:42,663 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 17:46:42,704 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 17:46:42,740 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 17:46:42,780 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 17:46:42,815 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 17:46:42,854 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 17:46:42,891 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 17:46:42,929 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 17:46:42,967 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 17:46:43,011 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 17:46:43,049 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 17:46:43,086 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 17:46:43,123 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 17:46:43,163 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 17:46:43,600 - matplotlib.category - INFO - Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+2026-06-15 17:46:43,600 - matplotlib.category - INFO - Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+2026-06-15 17:46:43,602 - matplotlib.category - INFO - Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+2026-06-15 17:46:43,603 - matplotlib.category - INFO - Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+2026-06-15 17:46:43,607 - matplotlib.category - INFO - Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+2026-06-15 17:46:43,607 - matplotlib.category - INFO - Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+2026-06-15 17:46:44,100 - __main__ - INFO - 阶段14: 保存模型
+2026-06-15 17:46:44,100 - src.hybrid_model - INFO - 保存混合模型组件
+2026-06-15 17:46:44,131 - src.sarima_model - INFO - SARIMA模型已保存到: outputs/models/sarima_model.pkl
+2026-06-15 17:46:44,165 - src.lstm_model - INFO - LSTM模型已保存到: outputs/models/lstm_model.h5
+2026-06-15 17:46:44,165 - src.hybrid_model - INFO - 混合模型组件保存完成
+2026-06-15 17:46:44,165 - __main__ - INFO - 阶段15: 保存预测结果
+2026-06-15 17:46:44,167 - __main__ - INFO - 阶段16: 生成实验报告
+2026-06-15 17:46:44,177 - __main__ - INFO - ============================================================
+2026-06-15 17:46:44,177 - __main__ - INFO - 预测系统运行完成！
+2026-06-15 17:46:44,177 - __main__ - INFO - ============================================================
+2026-06-15 17:52:43,115 - __main__ - INFO - ============================================================
+2026-06-15 17:52:43,116 - __main__ - INFO - 股票收盘价预测系统 - SARIMA + LSTM混合模型
+2026-06-15 17:52:43,116 - __main__ - INFO - ============================================================
+2026-06-15 17:52:43,116 - __main__ - INFO - 预测天数: 30
+2026-06-15 17:52:43,117 - __main__ - INFO - 阶段1: 数据加载
+2026-06-15 17:52:43,134 - src.data_loader - INFO - 从 data/raw/天承科技_raw.csv 加载数据, 共 709 条记录
+2026-06-15 17:52:43,134 - __main__ - INFO - 成功加载本地数据
+2026-06-15 17:52:43,134 - __main__ - INFO - 阶段2: 数据质量检查
+2026-06-15 17:52:43,134 - src.preprocess - INFO - 开始数据质量检查
+2026-06-15 17:52:43,144 - src.preprocess - INFO - 数据质量检查完成: 缺失值={'date': 0, 'close': 0}, 异常值=29, 重复值=0
+2026-06-15 17:52:43,144 - __main__ - INFO - 阶段3: 数据预处理
+2026-06-15 17:52:43,144 - src.preprocess - INFO - 开始数据预处理
+2026-06-15 17:52:43,145 - src.preprocess - INFO - 去除重复值
+2026-06-15 17:52:43,146 - src.preprocess - INFO - 去除重复值完成, 移除 0 条重复记录
+2026-06-15 17:52:43,146 - src.preprocess - INFO - 处理缺失值, 方法: interpolate
+2026-06-15 17:52:43,150 - src.preprocess - INFO - 缺失值处理完成, 剩余记录数: 709
+2026-06-15 17:52:43,150 - src.preprocess - INFO - 处理异常值, 方法: cap
+2026-06-15 17:52:43,155 - src.preprocess - INFO - 异常值处理完成
+2026-06-15 17:52:43,155 - src.preprocess - INFO - 计算滚动统计量, 窗口大小: 30
+2026-06-15 17:52:43,160 - src.preprocess - INFO - 滚动统计量计算完成
+2026-06-15 17:52:43,160 - src.preprocess - INFO - 数据预处理完成
+2026-06-15 17:52:43,183 - src.data_loader - INFO - 处理后数据已保存到: data/processed/processed_data.csv
+2026-06-15 17:52:43,183 - __main__ - INFO - 阶段4: 统计分析
+2026-06-15 17:52:43,183 - src.statistics_analysis - INFO - 开始统计分析
+2026-06-15 17:52:43,187 - src.statistics_analysis - INFO - 执行ADF平稳性检验
+2026-06-15 17:52:43,236 - src.statistics_analysis - INFO - ADF检验结果: Test Statistic=-1.5378, p-value=0.5148, 是否平稳=False
+2026-06-15 17:52:43,237 - src.statistics_analysis - INFO - 计算ACF, 滞后阶数: 40
+2026-06-15 17:52:43,238 - src.statistics_analysis - INFO - 计算PACF, 滞后阶数: 40
+2026-06-15 17:52:43,771 - src.statistics_analysis - INFO - 推荐AR阶数范围: p ∈ [1, 2]
+2026-06-15 17:52:43,772 - src.statistics_analysis - INFO - 推荐MA阶数范围: q ∈ [1, 5]
+2026-06-15 17:52:43,772 - src.statistics_analysis - INFO - 自动确定差分阶数d
+2026-06-15 17:52:43,772 - src.statistics_analysis - INFO - 执行ADF平稳性检验
+2026-06-15 17:52:43,808 - src.statistics_analysis - INFO - ADF检验结果: Test Statistic=-1.5378, p-value=0.5148, 是否平稳=False
+2026-06-15 17:52:43,808 - src.statistics_analysis - INFO - 进行1阶差分
+2026-06-15 17:52:43,809 - src.statistics_analysis - INFO - 1阶差分完成
+2026-06-15 17:52:43,809 - src.statistics_analysis - INFO - 执行ADF平稳性检验
+2026-06-15 17:52:43,841 - src.statistics_analysis - INFO - ADF检验结果: Test Statistic=-25.6730, p-value=0.0000, 是否平稳=True
+2026-06-15 17:52:43,841 - src.statistics_analysis - INFO - 1阶差分后序列平稳, d=1
+2026-06-15 17:52:43,842 - src.statistics_analysis - INFO - 进行1阶差分
+2026-06-15 17:52:43,842 - src.statistics_analysis - INFO - 1阶差分完成
+2026-06-15 17:52:43,842 - src.statistics_analysis - INFO - 进行2阶差分
+2026-06-15 17:52:43,843 - src.statistics_analysis - INFO - 2阶差分完成
+2026-06-15 17:52:43,843 - src.statistics_analysis - INFO - 执行ADF平稳性检验
+2026-06-15 17:52:43,911 - src.statistics_analysis - INFO - ADF检验结果: Test Statistic=-25.6730, p-value=0.0000, 是否平稳=True
+2026-06-15 17:52:43,911 - src.statistics_analysis - INFO - 执行ADF平稳性检验
+2026-06-15 17:52:43,971 - src.statistics_analysis - INFO - ADF检验结果: Test Statistic=-10.4671, p-value=0.0000, 是否平稳=True
+2026-06-15 17:52:43,973 - src.statistics_analysis - INFO - 统计分析完成
+2026-06-15 17:52:43,973 - __main__ - INFO - 阶段5: 可视化数据分析
+2026-06-15 17:52:58,738 - __main__ - INFO - 阶段6: 训练SARIMA模型
+2026-06-15 17:52:58,739 - src.sarima_model - INFO - 开始训练SARIMA模型
+2026-06-15 17:52:58,739 - src.sarima_model - INFO - 开始SARIMA参数网格搜索
+2026-06-15 17:52:58,739 - src.sarima_model - INFO - 总迭代次数: 72
+2026-06-15 17:52:58,771 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 0), seasonal_order=(0, 0, 0, 7), AIC=8181.65
+2026-06-15 17:52:59,098 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 0), seasonal_order=(0, 0, 1, 7), AIC=7255.84
+2026-06-15 17:52:59,236 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 0), seasonal_order=(1, 0, 0, 7), AIC=5154.49
+2026-06-15 17:52:59,508 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 0), seasonal_order=(1, 0, 1, 7), AIC=5143.87
+2026-06-15 17:53:01,456 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 1), seasonal_order=(1, 0, 0, 7), AIC=4641.89
+2026-06-15 17:53:03,144 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 1), seasonal_order=(1, 0, 1, 7), AIC=4627.65
+2026-06-15 17:53:05,293 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 2), seasonal_order=(1, 0, 0, 7), AIC=4436.39
+2026-06-15 17:53:07,088 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 2), seasonal_order=(1, 0, 1, 7), AIC=4388.33
+2026-06-15 17:53:07,131 - src.sarima_model - INFO - 找到更优参数: order=(0, 1, 0), seasonal_order=(0, 0, 0, 7), AIC=3839.10
+2026-06-15 17:53:07,249 - src.sarima_model - INFO - 找到更优参数: order=(0, 1, 0), seasonal_order=(0, 0, 1, 7), AIC=3797.14
+2026-06-15 17:53:07,942 - src.sarima_model - INFO - 找到更优参数: order=(0, 1, 1), seasonal_order=(0, 0, 1, 7), AIC=3791.40
+2026-06-15 17:53:08,760 - src.sarima_model - INFO - 找到更优参数: order=(0, 1, 2), seasonal_order=(0, 0, 1, 7), AIC=3787.11
+2026-06-15 17:53:34,893 - src.sarima_model - INFO - 网格搜索完成, 最优参数: order=(0, 1, 2), seasonal_order=(0, 0, 1, 7), AIC=3787.11
+2026-06-15 17:53:34,898 - src.sarima_model - INFO - 使用参数训练模型: order=(0, 1, 2), seasonal_order=(0, 0, 1, 7)
+2026-06-15 17:53:35,087 - src.sarima_model - INFO - SARIMA模型训练完成, AIC=3787.11, BIC=3805.31
+2026-06-15 17:53:35,088 - __main__ - INFO - 阶段7: SARIMA诊断
+2026-06-15 17:53:38,486 - __main__ - INFO - 阶段8: 训练LSTM模型学习残差
+2026-06-15 17:53:38,486 - src.hybrid_model - INFO - 训练混合模型
+2026-06-15 17:53:38,489 - src.lstm_model - INFO - 已加载调优参数: {'num_layers': 2, 'layer_units': 256, 'dropout_rate': 0.4, 'learning_rate': 0.006852615233677144, 'optimizer': 'adam', 'use_gru': False, 'batch_size': 16}
+2026-06-15 17:53:38,489 - src.sarima_model - INFO - 开始训练SARIMA模型
+2026-06-15 17:53:38,489 - src.sarima_model - INFO - 开始SARIMA参数网格搜索
+2026-06-15 17:53:38,489 - src.sarima_model - INFO - 总迭代次数: 72
+2026-06-15 17:53:38,513 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 0), seasonal_order=(0, 0, 0, 7), AIC=8181.65
+2026-06-15 17:53:38,942 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 0), seasonal_order=(0, 0, 1, 7), AIC=7255.84
+2026-06-15 17:53:39,062 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 0), seasonal_order=(1, 0, 0, 7), AIC=5154.49
+2026-06-15 17:53:39,313 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 0), seasonal_order=(1, 0, 1, 7), AIC=5143.87
+2026-06-15 17:53:41,261 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 1), seasonal_order=(1, 0, 0, 7), AIC=4641.89
+2026-06-15 17:53:42,816 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 1), seasonal_order=(1, 0, 1, 7), AIC=4627.65
+2026-06-15 17:53:45,080 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 2), seasonal_order=(1, 0, 0, 7), AIC=4436.39
+2026-06-15 17:53:46,835 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 2), seasonal_order=(1, 0, 1, 7), AIC=4388.33
+2026-06-15 17:53:46,887 - src.sarima_model - INFO - 找到更优参数: order=(0, 1, 0), seasonal_order=(0, 0, 0, 7), AIC=3839.10
+2026-06-15 17:53:46,987 - src.sarima_model - INFO - 找到更优参数: order=(0, 1, 0), seasonal_order=(0, 0, 1, 7), AIC=3797.14
+2026-06-15 17:53:47,460 - src.sarima_model - INFO - 找到更优参数: order=(0, 1, 1), seasonal_order=(0, 0, 1, 7), AIC=3791.40
+2026-06-15 17:53:48,170 - src.sarima_model - INFO - 找到更优参数: order=(0, 1, 2), seasonal_order=(0, 0, 1, 7), AIC=3787.11
+2026-06-15 17:54:13,851 - src.sarima_model - INFO - 网格搜索完成, 最优参数: order=(0, 1, 2), seasonal_order=(0, 0, 1, 7), AIC=3787.11
+2026-06-15 17:54:13,856 - src.sarima_model - INFO - 使用参数训练模型: order=(0, 1, 2), seasonal_order=(0, 0, 1, 7)
+2026-06-15 17:54:14,086 - src.sarima_model - INFO - SARIMA模型训练完成, AIC=3787.11, BIC=3805.31
+2026-06-15 17:54:14,087 - src.sarima_model - INFO - 生成预测: start=0, end=708
+2026-06-15 17:54:14,088 - src.residual_extractor - INFO - 提取残差序列
+2026-06-15 17:54:14,088 - src.residual_extractor - INFO - 残差提取完成, 残差均值: 0.1810, 标准差: 4.8923
+2026-06-15 17:54:14,088 - src.residual_extractor - INFO - 准备LSTM输入数据, 窗口大小: 30
+2026-06-15 17:54:14,089 - src.residual_extractor - INFO - LSTM输入数据准备完成, X形状: (679, 30, 1), y形状: (679,)
+2026-06-15 17:54:14,089 - src.lstm_model - INFO - 构建LSTM模型, 输入形状: (30, 1)
+2026-06-15 17:54:15,319 - src.lstm_model - INFO - LSTM模型构建完成
+2026-06-15 17:54:15,319 - src.lstm_model - INFO - 开始训练LSTM模型
+2026-06-15 17:56:11,183 - src.lstm_model - INFO - LSTM模型训练完成
+2026-06-15 17:56:11,183 - src.residual_extractor - INFO - 分析残差统计特征
+2026-06-15 17:56:11,184 - src.residual_extractor - INFO - 残差分析完成: 均值=0.1810, 标准差=4.8923
+2026-06-15 17:56:11,184 - __main__ - INFO - 阶段9: LSTM训练可视化
+2026-06-15 17:56:11,579 - __main__ - INFO - 阶段10: 样本内预测
+2026-06-15 17:56:11,579 - src.hybrid_model - INFO - 混合模型样本内预测
+2026-06-15 17:56:11,579 - src.sarima_model - INFO - 生成预测: start=0, end=708
+2026-06-15 17:56:11,580 - src.residual_extractor - INFO - 提取残差序列
+2026-06-15 17:56:11,580 - src.residual_extractor - INFO - 残差提取完成, 残差均值: 0.1810, 标准差: 4.8923
+2026-06-15 17:56:11,580 - src.residual_extractor - INFO - 准备LSTM输入数据, 窗口大小: 30
+2026-06-15 17:56:11,580 - src.residual_extractor - INFO - LSTM输入数据准备完成, X形状: (679, 30, 1), y形状: (679,)
+2026-06-15 17:56:11,580 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (679, 30, 1)
+2026-06-15 17:56:12,631 - __main__ - INFO - 阶段11: 模型评估
+2026-06-15 17:56:12,640 - __main__ - INFO - 阶段12: 预测结果可视化
+2026-06-15 17:56:13,081 - __main__ - INFO - 阶段13: 未来预测
+2026-06-15 17:56:13,081 - src.hybrid_model - INFO - 混合模型预测, 预测天数: 30
+2026-06-15 17:56:13,081 - src.sarima_model - INFO - 生成未来30天预测(含置信区间)
+2026-06-15 17:56:13,084 - src.residual_extractor - INFO - 准备LSTM输入数据, 窗口大小: 30
+2026-06-15 17:56:13,084 - src.residual_extractor - INFO - LSTM输入数据准备完成, X形状: (679, 30, 1), y形状: (679,)
+2026-06-15 17:56:13,084 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 17:56:13,122 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 17:56:13,165 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 17:56:13,204 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 17:56:13,242 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 17:56:13,280 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 17:56:13,316 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 17:56:13,351 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 17:56:13,399 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 17:56:13,435 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 17:56:13,471 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 17:56:13,510 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 17:56:13,548 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 17:56:13,584 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 17:56:13,619 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 17:56:13,657 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 17:56:13,697 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 17:56:13,740 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 17:56:13,776 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 17:56:13,814 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 17:56:13,867 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 17:56:13,910 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 17:56:13,954 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 17:56:13,998 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 17:56:14,040 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 17:56:14,079 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 17:56:14,116 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 17:56:14,155 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 17:56:14,195 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 17:56:14,239 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 17:56:14,700 - matplotlib.category - INFO - Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+2026-06-15 17:56:14,701 - matplotlib.category - INFO - Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+2026-06-15 17:56:14,704 - matplotlib.category - INFO - Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+2026-06-15 17:56:14,704 - matplotlib.category - INFO - Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+2026-06-15 17:56:14,709 - matplotlib.category - INFO - Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+2026-06-15 17:56:14,710 - matplotlib.category - INFO - Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+2026-06-15 17:56:15,202 - __main__ - INFO - 阶段14: 保存模型
+2026-06-15 17:56:15,202 - src.hybrid_model - INFO - 保存混合模型组件
+2026-06-15 17:56:15,245 - src.sarima_model - INFO - SARIMA模型已保存到: outputs/models/sarima_model.pkl
+2026-06-15 17:56:18,289 - src.lstm_model - INFO - LSTM模型已保存到: outputs/models/lstm_model.h5
+2026-06-15 17:56:18,289 - src.hybrid_model - INFO - 混合模型组件保存完成
+2026-06-15 17:56:18,289 - __main__ - INFO - 阶段15: 保存预测结果
+2026-06-15 17:56:18,292 - __main__ - INFO - 阶段16: 生成实验报告
+2026-06-15 17:56:18,306 - __main__ - INFO - ============================================================
+2026-06-15 17:56:18,306 - __main__ - INFO - 预测系统运行完成！
+2026-06-15 17:56:18,306 - __main__ - INFO - ============================================================
+2026-06-15 18:01:52,838 - __main__ - INFO - ============================================================
+2026-06-15 18:01:52,838 - __main__ - INFO - 股票收盘价预测系统 - SARIMA + LSTM混合模型
+2026-06-15 18:01:52,838 - __main__ - INFO - ============================================================
+2026-06-15 18:01:52,838 - __main__ - INFO - 预测天数: 30
+2026-06-15 18:01:52,839 - __main__ - INFO - 阶段1: 数据加载
+2026-06-15 18:01:52,844 - src.data_loader - INFO - 从 data/raw/天承科技_raw.csv 加载数据, 共 709 条记录
+2026-06-15 18:01:52,844 - __main__ - INFO - 成功加载本地数据
+2026-06-15 18:01:52,844 - __main__ - INFO - 阶段2: 数据质量检查
+2026-06-15 18:01:52,844 - src.preprocess - INFO - 开始数据质量检查
+2026-06-15 18:01:52,848 - src.preprocess - INFO - 数据质量检查完成: 缺失值={'date': 0, 'close': 0}, 异常值=29, 重复值=0
+2026-06-15 18:01:52,848 - __main__ - INFO - 阶段3: 数据预处理
+2026-06-15 18:01:52,848 - src.preprocess - INFO - 开始数据预处理
+2026-06-15 18:01:52,848 - src.preprocess - INFO - 去除重复值
+2026-06-15 18:01:52,848 - src.preprocess - INFO - 去除重复值完成, 移除 0 条重复记录
+2026-06-15 18:01:52,849 - src.preprocess - INFO - 处理缺失值, 方法: interpolate
+2026-06-15 18:01:52,850 - src.preprocess - INFO - 缺失值处理完成, 剩余记录数: 709
+2026-06-15 18:01:52,850 - src.preprocess - INFO - 处理异常值, 方法: cap
+2026-06-15 18:01:52,851 - src.preprocess - INFO - 异常值处理完成
+2026-06-15 18:01:52,851 - src.preprocess - INFO - 计算滚动统计量, 窗口大小: 30
+2026-06-15 18:01:52,853 - src.preprocess - INFO - 滚动统计量计算完成
+2026-06-15 18:01:52,853 - src.preprocess - INFO - 数据预处理完成
+2026-06-15 18:01:52,863 - src.data_loader - INFO - 处理后数据已保存到: data/processed/processed_data.csv
+2026-06-15 18:01:52,863 - __main__ - INFO - 阶段4: 统计分析
+2026-06-15 18:01:52,863 - src.statistics_analysis - INFO - 开始统计分析
+2026-06-15 18:01:52,864 - src.statistics_analysis - INFO - 执行ADF平稳性检验
+2026-06-15 18:01:52,884 - src.statistics_analysis - INFO - ADF检验结果: Test Statistic=-1.5378, p-value=0.5148, 是否平稳=False
+2026-06-15 18:01:52,885 - src.statistics_analysis - INFO - 计算ACF, 滞后阶数: 40
+2026-06-15 18:01:52,885 - src.statistics_analysis - INFO - 计算PACF, 滞后阶数: 40
+2026-06-15 18:01:53,054 - src.statistics_analysis - INFO - 推荐AR阶数范围: p ∈ [1, 2]
+2026-06-15 18:01:53,054 - src.statistics_analysis - INFO - 推荐MA阶数范围: q ∈ [1, 5]
+2026-06-15 18:01:53,054 - src.statistics_analysis - INFO - 自动确定差分阶数d
+2026-06-15 18:01:53,054 - src.statistics_analysis - INFO - 执行ADF平稳性检验
+2026-06-15 18:01:53,077 - src.statistics_analysis - INFO - ADF检验结果: Test Statistic=-1.5378, p-value=0.5148, 是否平稳=False
+2026-06-15 18:01:53,077 - src.statistics_analysis - INFO - 进行1阶差分
+2026-06-15 18:01:53,077 - src.statistics_analysis - INFO - 1阶差分完成
+2026-06-15 18:01:53,078 - src.statistics_analysis - INFO - 执行ADF平稳性检验
+2026-06-15 18:01:53,096 - src.statistics_analysis - INFO - ADF检验结果: Test Statistic=-25.6730, p-value=0.0000, 是否平稳=True
+2026-06-15 18:01:53,096 - src.statistics_analysis - INFO - 1阶差分后序列平稳, d=1
+2026-06-15 18:01:53,096 - src.statistics_analysis - INFO - 进行1阶差分
+2026-06-15 18:01:53,096 - src.statistics_analysis - INFO - 1阶差分完成
+2026-06-15 18:01:53,096 - src.statistics_analysis - INFO - 进行2阶差分
+2026-06-15 18:01:53,097 - src.statistics_analysis - INFO - 2阶差分完成
+2026-06-15 18:01:53,097 - src.statistics_analysis - INFO - 执行ADF平稳性检验
+2026-06-15 18:01:53,120 - src.statistics_analysis - INFO - ADF检验结果: Test Statistic=-25.6730, p-value=0.0000, 是否平稳=True
+2026-06-15 18:01:53,120 - src.statistics_analysis - INFO - 执行ADF平稳性检验
+2026-06-15 18:01:53,149 - src.statistics_analysis - INFO - ADF检验结果: Test Statistic=-10.4671, p-value=0.0000, 是否平稳=True
+2026-06-15 18:01:53,149 - src.statistics_analysis - INFO - 统计分析完成
+2026-06-15 18:01:53,149 - __main__ - INFO - 阶段5: 可视化数据分析
+2026-06-15 18:01:57,170 - __main__ - INFO - 阶段6: 训练SARIMA模型
+2026-06-15 18:01:57,170 - src.sarima_model - INFO - 开始训练SARIMA模型
+2026-06-15 18:01:57,170 - src.sarima_model - INFO - 开始SARIMA参数网格搜索
+2026-06-15 18:01:57,170 - src.sarima_model - INFO - 总迭代次数: 72
+2026-06-15 18:01:57,179 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 0), seasonal_order=(0, 0, 0, 7), AIC=8181.65
+2026-06-15 18:01:57,280 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 0), seasonal_order=(0, 0, 1, 7), AIC=7255.84
+2026-06-15 18:01:57,309 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 0), seasonal_order=(1, 0, 0, 7), AIC=5154.49
+2026-06-15 18:01:57,368 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 0), seasonal_order=(1, 0, 1, 7), AIC=5143.87
+2026-06-15 18:01:57,860 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 1), seasonal_order=(1, 0, 0, 7), AIC=4641.89
+2026-06-15 18:01:58,192 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 1), seasonal_order=(1, 0, 1, 7), AIC=4627.65
+2026-06-15 18:01:58,783 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 2), seasonal_order=(1, 0, 0, 7), AIC=4436.39
+2026-06-15 18:01:59,202 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 2), seasonal_order=(1, 0, 1, 7), AIC=4388.33
+2026-06-15 18:01:59,215 - src.sarima_model - INFO - 找到更优参数: order=(0, 1, 0), seasonal_order=(0, 0, 0, 7), AIC=3839.10
+2026-06-15 18:01:59,239 - src.sarima_model - INFO - 找到更优参数: order=(0, 1, 0), seasonal_order=(0, 0, 1, 7), AIC=3797.14
+2026-06-15 18:01:59,352 - src.sarima_model - INFO - 找到更优参数: order=(0, 1, 1), seasonal_order=(0, 0, 1, 7), AIC=3791.40
+2026-06-15 18:01:59,529 - src.sarima_model - INFO - 找到更优参数: order=(0, 1, 2), seasonal_order=(0, 0, 1, 7), AIC=3787.11
+2026-06-15 18:02:05,611 - src.sarima_model - INFO - 网格搜索完成, 最优参数: order=(0, 1, 2), seasonal_order=(0, 0, 1, 7), AIC=3787.11
+2026-06-15 18:02:05,613 - src.sarima_model - INFO - 使用参数训练模型: order=(0, 1, 2), seasonal_order=(0, 0, 1, 7)
+2026-06-15 18:02:05,658 - src.sarima_model - INFO - SARIMA模型训练完成, AIC=3787.11, BIC=3805.31
+2026-06-15 18:02:05,658 - __main__ - INFO - 阶段7: SARIMA诊断
+2026-06-15 18:02:42,100 - __main__ - INFO - ============================================================
+2026-06-15 18:02:42,100 - __main__ - INFO - 股票收盘价预测系统 - SARIMA + LSTM混合模型
+2026-06-15 18:02:42,100 - __main__ - INFO - ============================================================
+2026-06-15 18:02:42,100 - __main__ - INFO - 预测天数: 30
+2026-06-15 18:02:42,100 - __main__ - INFO - 阶段1: 数据加载
+2026-06-15 18:02:42,106 - src.data_loader - INFO - 从 data/raw/天承科技_raw.csv 加载数据, 共 709 条记录
+2026-06-15 18:02:42,106 - __main__ - INFO - 成功加载本地数据
+2026-06-15 18:02:42,106 - __main__ - INFO - 阶段2: 数据质量检查
+2026-06-15 18:02:42,106 - src.preprocess - INFO - 开始数据质量检查
+2026-06-15 18:02:42,109 - src.preprocess - INFO - 数据质量检查完成: 缺失值={'date': 0, 'close': 0}, 异常值=29, 重复值=0
+2026-06-15 18:02:42,109 - __main__ - INFO - 阶段3: 数据预处理
+2026-06-15 18:02:42,109 - src.preprocess - INFO - 开始数据预处理
+2026-06-15 18:02:42,109 - src.preprocess - INFO - 去除重复值
+2026-06-15 18:02:42,109 - src.preprocess - INFO - 去除重复值完成, 移除 0 条重复记录
+2026-06-15 18:02:42,109 - src.preprocess - INFO - 处理缺失值, 方法: interpolate
+2026-06-15 18:02:42,110 - src.preprocess - INFO - 缺失值处理完成, 剩余记录数: 709
+2026-06-15 18:02:42,111 - src.preprocess - INFO - 处理异常值, 方法: cap
+2026-06-15 18:02:42,112 - src.preprocess - INFO - 异常值处理完成
+2026-06-15 18:02:42,112 - src.preprocess - INFO - 计算滚动统计量, 窗口大小: 30
+2026-06-15 18:02:42,112 - src.preprocess - INFO - 滚动统计量计算完成
+2026-06-15 18:02:42,112 - src.preprocess - INFO - 数据预处理完成
+2026-06-15 18:02:42,118 - src.data_loader - INFO - 处理后数据已保存到: data/processed/processed_data.csv
+2026-06-15 18:02:42,118 - __main__ - INFO - 阶段4: 统计分析
+2026-06-15 18:02:42,120 - src.statistics_analysis - INFO - 开始统计分析
+2026-06-15 18:02:42,120 - src.statistics_analysis - INFO - 执行ADF平稳性检验
+2026-06-15 18:02:42,159 - src.statistics_analysis - INFO - ADF检验结果: Test Statistic=-1.5378, p-value=0.5148, 是否平稳=False
+2026-06-15 18:02:42,159 - src.statistics_analysis - INFO - 计算ACF, 滞后阶数: 40
+2026-06-15 18:02:42,159 - src.statistics_analysis - INFO - 计算PACF, 滞后阶数: 40
+2026-06-15 18:02:42,258 - src.statistics_analysis - INFO - 推荐AR阶数范围: p ∈ [1, 2]
+2026-06-15 18:02:42,258 - src.statistics_analysis - INFO - 推荐MA阶数范围: q ∈ [1, 5]
+2026-06-15 18:02:42,258 - src.statistics_analysis - INFO - 自动确定差分阶数d
+2026-06-15 18:02:42,258 - src.statistics_analysis - INFO - 执行ADF平稳性检验
+2026-06-15 18:02:42,279 - src.statistics_analysis - INFO - ADF检验结果: Test Statistic=-1.5378, p-value=0.5148, 是否平稳=False
+2026-06-15 18:02:42,279 - src.statistics_analysis - INFO - 进行1阶差分
+2026-06-15 18:02:42,280 - src.statistics_analysis - INFO - 1阶差分完成
+2026-06-15 18:02:42,280 - src.statistics_analysis - INFO - 执行ADF平稳性检验
+2026-06-15 18:02:42,298 - src.statistics_analysis - INFO - ADF检验结果: Test Statistic=-25.6730, p-value=0.0000, 是否平稳=True
+2026-06-15 18:02:42,298 - src.statistics_analysis - INFO - 1阶差分后序列平稳, d=1
+2026-06-15 18:02:42,298 - src.statistics_analysis - INFO - 进行1阶差分
+2026-06-15 18:02:42,300 - src.statistics_analysis - INFO - 1阶差分完成
+2026-06-15 18:02:42,300 - src.statistics_analysis - INFO - 进行2阶差分
+2026-06-15 18:02:42,300 - src.statistics_analysis - INFO - 2阶差分完成
+2026-06-15 18:02:42,300 - src.statistics_analysis - INFO - 执行ADF平稳性检验
+2026-06-15 18:02:42,328 - src.statistics_analysis - INFO - ADF检验结果: Test Statistic=-25.6730, p-value=0.0000, 是否平稳=True
+2026-06-15 18:02:42,328 - src.statistics_analysis - INFO - 执行ADF平稳性检验
+2026-06-15 18:02:42,358 - src.statistics_analysis - INFO - ADF检验结果: Test Statistic=-10.4671, p-value=0.0000, 是否平稳=True
+2026-06-15 18:02:42,359 - src.statistics_analysis - INFO - 统计分析完成
+2026-06-15 18:02:42,359 - __main__ - INFO - 阶段5: 可视化数据分析
+2026-06-15 18:02:46,588 - __main__ - INFO - 阶段6: 训练SARIMA模型
+2026-06-15 18:02:46,588 - src.sarima_model - INFO - 开始训练SARIMA模型
+2026-06-15 18:02:46,588 - src.sarima_model - INFO - 开始SARIMA参数网格搜索
+2026-06-15 18:02:46,588 - src.sarima_model - INFO - 总迭代次数: 72
+2026-06-15 18:02:46,598 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 0), seasonal_order=(0, 0, 0, 7), AIC=8181.65
+2026-06-15 18:02:46,687 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 0), seasonal_order=(0, 0, 1, 7), AIC=7255.84
+2026-06-15 18:02:46,715 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 0), seasonal_order=(1, 0, 0, 7), AIC=5154.49
+2026-06-15 18:02:46,773 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 0), seasonal_order=(1, 0, 1, 7), AIC=5143.87
+2026-06-15 18:02:47,181 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 1), seasonal_order=(1, 0, 0, 7), AIC=4641.89
+2026-06-15 18:02:47,585 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 1), seasonal_order=(1, 0, 1, 7), AIC=4627.65
+2026-06-15 18:02:48,112 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 2), seasonal_order=(1, 0, 0, 7), AIC=4436.39
+2026-06-15 18:02:48,512 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 2), seasonal_order=(1, 0, 1, 7), AIC=4388.33
+2026-06-15 18:02:48,523 - src.sarima_model - INFO - 找到更优参数: order=(0, 1, 0), seasonal_order=(0, 0, 0, 7), AIC=3839.10
+2026-06-15 18:02:48,548 - src.sarima_model - INFO - 找到更优参数: order=(0, 1, 0), seasonal_order=(0, 0, 1, 7), AIC=3797.14
+2026-06-15 18:02:48,679 - src.sarima_model - INFO - 找到更优参数: order=(0, 1, 1), seasonal_order=(0, 0, 1, 7), AIC=3791.40
+2026-06-15 18:02:48,851 - src.sarima_model - INFO - 找到更优参数: order=(0, 1, 2), seasonal_order=(0, 0, 1, 7), AIC=3787.11
+2026-06-15 18:02:54,423 - src.sarima_model - INFO - 网格搜索完成, 最优参数: order=(0, 1, 2), seasonal_order=(0, 0, 1, 7), AIC=3787.11
+2026-06-15 18:02:54,425 - src.sarima_model - INFO - 使用参数训练模型: order=(0, 1, 2), seasonal_order=(0, 0, 1, 7)
+2026-06-15 18:02:54,469 - src.sarima_model - INFO - SARIMA模型训练完成, AIC=3787.11, BIC=3805.31
+2026-06-15 18:02:54,469 - __main__ - INFO - 阶段7: SARIMA诊断
+2026-06-15 18:02:55,273 - __main__ - INFO - 阶段8: 训练LSTM模型学习残差
+2026-06-15 18:02:55,273 - src.hybrid_model - INFO - 训练混合模型
+2026-06-15 18:02:55,274 - src.lstm_model - INFO - 已加载调优参数: {'num_layers': 2, 'layer_units': 256, 'dropout_rate': 0.4, 'learning_rate': 0.006852615233677144, 'optimizer': 'adam', 'use_gru': False, 'batch_size': 16}
+2026-06-15 18:02:55,274 - src.sarima_model - INFO - 开始训练SARIMA模型
+2026-06-15 18:02:55,274 - src.sarima_model - INFO - 开始SARIMA参数网格搜索
+2026-06-15 18:02:55,274 - src.sarima_model - INFO - 总迭代次数: 72
+2026-06-15 18:02:55,281 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 0), seasonal_order=(0, 0, 0, 7), AIC=8181.65
+2026-06-15 18:02:55,371 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 0), seasonal_order=(0, 0, 1, 7), AIC=7255.84
+2026-06-15 18:02:55,399 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 0), seasonal_order=(1, 0, 0, 7), AIC=5154.49
+2026-06-15 18:02:55,461 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 0), seasonal_order=(1, 0, 1, 7), AIC=5143.87
+2026-06-15 18:02:55,899 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 1), seasonal_order=(1, 0, 0, 7), AIC=4641.89
+2026-06-15 18:02:56,224 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 1), seasonal_order=(1, 0, 1, 7), AIC=4627.65
+2026-06-15 18:02:56,744 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 2), seasonal_order=(1, 0, 0, 7), AIC=4436.39
+2026-06-15 18:02:57,161 - src.sarima_model - INFO - 找到更优参数: order=(0, 0, 2), seasonal_order=(1, 0, 1, 7), AIC=4388.33
+2026-06-15 18:02:57,172 - src.sarima_model - INFO - 找到更优参数: order=(0, 1, 0), seasonal_order=(0, 0, 0, 7), AIC=3839.10
+2026-06-15 18:02:57,196 - src.sarima_model - INFO - 找到更优参数: order=(0, 1, 0), seasonal_order=(0, 0, 1, 7), AIC=3797.14
+2026-06-15 18:02:57,335 - src.sarima_model - INFO - 找到更优参数: order=(0, 1, 1), seasonal_order=(0, 0, 1, 7), AIC=3791.40
+2026-06-15 18:02:57,501 - src.sarima_model - INFO - 找到更优参数: order=(0, 1, 2), seasonal_order=(0, 0, 1, 7), AIC=3787.11
+2026-06-15 18:03:03,489 - src.sarima_model - INFO - 网格搜索完成, 最优参数: order=(0, 1, 2), seasonal_order=(0, 0, 1, 7), AIC=3787.11
+2026-06-15 18:03:03,490 - src.sarima_model - INFO - 使用参数训练模型: order=(0, 1, 2), seasonal_order=(0, 0, 1, 7)
+2026-06-15 18:03:03,538 - src.sarima_model - INFO - SARIMA模型训练完成, AIC=3787.11, BIC=3805.31
+2026-06-15 18:03:03,538 - src.sarima_model - INFO - 生成预测: start=0, end=708
+2026-06-15 18:03:03,538 - src.residual_extractor - INFO - 提取残差序列
+2026-06-15 18:03:03,539 - src.residual_extractor - INFO - 残差提取完成, 残差均值: 0.1810, 标准差: 4.8923
+2026-06-15 18:03:03,539 - src.residual_extractor - INFO - 准备LSTM输入数据, 窗口大小: 30
+2026-06-15 18:03:03,539 - src.residual_extractor - INFO - LSTM输入数据准备完成, X形状: (679, 30, 1), y形状: (679,)
+2026-06-15 18:03:03,539 - src.lstm_model - INFO - 构建LSTM模型, 输入形状: (30, 1)
+2026-06-15 18:03:03,890 - src.lstm_model - INFO - LSTM模型构建完成
+2026-06-15 18:03:03,890 - src.lstm_model - INFO - 开始训练LSTM模型
+2026-06-15 18:03:34,406 - src.lstm_model - INFO - LSTM模型训练完成
+2026-06-15 18:03:34,406 - src.residual_extractor - INFO - 分析残差统计特征
+2026-06-15 18:03:34,407 - src.residual_extractor - INFO - 残差分析完成: 均值=0.1810, 标准差=4.8923
+2026-06-15 18:03:34,408 - __main__ - INFO - 阶段9: LSTM训练可视化
+2026-06-15 18:03:34,751 - __main__ - INFO - 阶段10: 样本内预测
+2026-06-15 18:03:34,751 - src.hybrid_model - INFO - 混合模型样本内预测
+2026-06-15 18:03:34,751 - src.sarima_model - INFO - 生成预测: start=0, end=708
+2026-06-15 18:03:34,752 - src.residual_extractor - INFO - 提取残差序列
+2026-06-15 18:03:34,752 - src.residual_extractor - INFO - 残差提取完成, 残差均值: 0.1810, 标准差: 4.8923
+2026-06-15 18:03:34,752 - src.residual_extractor - INFO - 准备LSTM输入数据, 窗口大小: 30
+2026-06-15 18:03:34,753 - src.residual_extractor - INFO - LSTM输入数据准备完成, X形状: (679, 30, 1), y形状: (679,)
+2026-06-15 18:03:34,753 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (679, 30, 1)
+2026-06-15 18:03:36,072 - __main__ - INFO - 阶段11: 模型评估
+2026-06-15 18:03:36,085 - __main__ - INFO - 阶段12: 预测结果可视化
+2026-06-15 18:03:36,498 - __main__ - INFO - 阶段13: 未来预测
+2026-06-15 18:03:36,499 - src.hybrid_model - INFO - 混合模型预测, 预测天数: 30
+2026-06-15 18:03:36,499 - src.sarima_model - INFO - 生成未来30天预测(含置信区间)
+2026-06-15 18:03:36,501 - src.residual_extractor - INFO - 准备LSTM输入数据, 窗口大小: 30
+2026-06-15 18:03:36,501 - src.residual_extractor - INFO - LSTM输入数据准备完成, X形状: (679, 30, 1), y形状: (679,)
+2026-06-15 18:03:36,501 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 18:03:36,545 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 18:03:36,586 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 18:03:36,632 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 18:03:36,683 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 18:03:36,726 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 18:03:36,764 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 18:03:36,803 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 18:03:36,838 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 18:03:36,883 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 18:03:36,921 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 18:03:36,964 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 18:03:36,999 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 18:03:37,041 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 18:03:37,081 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 18:03:37,124 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 18:03:37,174 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 18:03:37,224 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 18:03:37,258 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 18:03:37,296 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 18:03:37,342 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 18:03:37,383 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 18:03:37,421 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 18:03:37,458 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 18:03:37,496 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 18:03:37,546 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 18:03:37,583 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 18:03:37,632 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 18:03:37,671 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 18:03:37,706 - src.lstm_model - INFO - 进行LSTM预测, 输入形状: (1, 30, 1)
+2026-06-15 18:03:38,142 - matplotlib.category - INFO - Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+2026-06-15 18:03:38,142 - matplotlib.category - INFO - Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+2026-06-15 18:03:38,144 - matplotlib.category - INFO - Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+2026-06-15 18:03:38,144 - matplotlib.category - INFO - Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+2026-06-15 18:03:38,149 - matplotlib.category - INFO - Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+2026-06-15 18:03:38,150 - matplotlib.category - INFO - Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+2026-06-15 18:03:38,574 - __main__ - INFO - 阶段14: 保存模型
+2026-06-15 18:03:38,574 - src.hybrid_model - INFO - 保存混合模型组件
+2026-06-15 18:03:38,590 - src.sarima_model - INFO - SARIMA模型已保存到: outputs/models/sarima_model.pkl
+2026-06-15 18:03:38,635 - src.lstm_model - INFO - LSTM模型已保存到: outputs/models/lstm_model.h5
+2026-06-15 18:03:38,635 - src.hybrid_model - INFO - 混合模型组件保存完成
+2026-06-15 18:03:38,635 - __main__ - INFO - 阶段15: 保存预测结果
+2026-06-15 18:03:38,637 - __main__ - INFO - 阶段16: 生成实验报告
+2026-06-15 18:03:38,646 - __main__ - INFO - ============================================================
+2026-06-15 18:03:38,646 - __main__ - INFO - 预测系统运行完成！
+2026-06-15 18:03:38,646 - __main__ - INFO - ============================================================
